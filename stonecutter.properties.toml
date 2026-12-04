@@ -1,0 +1,30 @@
+# Centralized Stonecutter 0.10 properties — generated ONLY for selected targets
+mod.id = "milk_and_churn"
+mod.name = "Milk & Churn"
+mod.author = "Bijad79"
+mod.group = "net.bijad79.milknchurn"
+mod.version = "0.1.0-alpha.1"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19-SNAPSHOT"
+
+["26.3"]
+pack.format_field = '"min_format": [97, 1], "max_format": [97, 1]'
+
+[fabric."26.3"]
+mod.mc_compat = "~26.3"
+deps.fabric_api = "0.166.2+26.3"
+
+[neoforge."26.3"]
+mod.mc_compat = "[26.3, 26.4)"
+deps.neo_loader = "26.3.0.115"
+deps.neo_loader_range = "[4,)"
+
+[forge."26.3"]
+mod.mc_compat = "[26.3, 26.4)"
+deps.forge = "66.1.9"
+deps.forge_loader_range = "[66,)"
+deps.eventbus = "7.0.6"
+
+# To add another Minecraft version later, append ["<mc>"] and [<loader>."<mc>"] tables here
+# and add a matching match("<mc>", ...) line in settings.gradle.kts.

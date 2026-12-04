@@ -1,0 +1,8 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+.vscode/
+versions/
+src/generated/resources/.cache/
