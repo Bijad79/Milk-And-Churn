@@ -25,10 +25,7 @@ public final class ModBlocks {
 //            *///?}
 //    );
 
-    private ModBlocks() {
-    }
+    private ModBlocks() {}
 
-    public static void init() {
-        Constants.LOG.debug("Registered common blocks for {}", Constants.MOD_ID);
-    }
+    public static void init() {}
 }

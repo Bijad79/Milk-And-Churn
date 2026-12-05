@@ -3,9 +3,9 @@ package net.bijad79.milknchurn.platform.forge;
 //? if forge && >=1.21.10 {
 import net.bijad79.milknchurn.CommonClass;
 import net.bijad79.milknchurn.Constants;
-import net.bijad79.milknchurn.registry.ModItems;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.bijad79.milknchurn.event.MilkInteractionHandler;
+import net.minecraft.world.InteractionResult;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -16,6 +16,15 @@ public class ForgeEntrypoint {
         Constants.LOG.info("Hello Forge world!");
         CommonClass.init();
         ForgeRegistryHelper.register(context.getModBusGroup());
+        PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(ForgeEntrypoint::onEntityInteract);
+    }
+
+    public static void onEntityInteract(PlayerInteractEvent.EntityInteractSpecific event) {
+        InteractionResult result = MilkInteractionHandler.tryBottleMilk(event.getEntity(), event.getHand(), event.getTarget());
+
+        if (result.consumesAction()) {
+            event.setCancellationResult(result);
+        }
     }
 }
 //?} else if forge && >=1.21.6 {

@@ -4,44 +4,67 @@ import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.platform.Services;
 //? if >=1.21.2 {
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 //?}
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumables;
 
 import java.util.function.Supplier;
 
 public final class ModItems {
 
-//    public static final Supplier<Item> SAMPLE_BLOCK_ITEM = Services.REGISTRY.registerItem(
-//            "sample_block",
-//            properties -> new BlockItem(ModBlocks.SAMPLE_BLOCK.get(), properties),
-//            //? if >=1.21.2 {
-//            () -> new Item.Properties()
-//                    .setId(ResourceKey.create(Registries.ITEM, Constants.id("sample_block")))
-//            //?} else {
-//            /*Item.Properties::new
-//            *///?}
-//    );
-//
-//    public static final Supplier<Item> CHARGED_TOKEN = Services.REGISTRY.registerItem(
-//            "charged_token",
-//            ChargedTokenItem::new,
-//            //? if >=1.21.2 {
-//            () -> new Item.Properties()
-//                    .setId(ResourceKey.create(Registries.ITEM, Constants.id("charged_token")))
-//                    .stacksTo(1)
-//                    .component(ModDataComponents.CHARGE.get(), 0)
-//            //?} else {
-//            /*() -> new Item.Properties()
-//                    .stacksTo(1)
-//                    .component(ModDataComponents.CHARGE.get(), 0)
-//            *///?}
-//    );
+    public static final Supplier<Item> BOTTLED_WHOLE_MILK = registerDrink("bottled_whole_milk", 2, 0.2F);
+    public static final Supplier<Item> RICH_HIGHLAND_MILK = registerDrink("rich_highland_milk", 3, 0.3F);
+    public static final Supplier<Item> FRESH_GOAT_MILK = registerDrink("fresh_milk_goat", 2, 0.25F);
+
+    public static final Supplier<Item> CHOCOLATE_MILK = registerDrink("chocolate_milk", 4, 0.3F);
+    public static final Supplier<Item> BLUEBERRY_MILK = registerDrink("blueberry_milk", 4, 0.3F);
+    public static final Supplier<Item> STRAWBERRY_MILK = registerDrink("strawberry_milk", 4, 0.3F);
+    public static final Supplier<Item> BANANA_MILK = registerDrink("banana_milk", 4, 0.35F);
+
+    public static final Supplier<Item> BLUEBERRY = registerFood("blueberry", 2, 0.1F);
+    public static final Supplier<Item> STRAWBERRY = registerFood("strawberry", 2, 0.15F);
+    public static final Supplier<Item> BANANA = registerFood("banana", 3, 0.25F);
 
     private ModItems() {}
 
-    public static void init() {
-        Constants.LOG.debug("Registered common items for {}", Constants.MOD_ID);
+    private static Supplier<Item> registerDrink (String path, int nutrition, float saturationModifier) {
+        return Services.REGISTRY.registerItem(
+                path,
+                Item::new,
+                () -> new Item.Properties()
+                        .setId(ResourceKey.create(Registries.ITEM, Constants.id(path)))
+                        .stacksTo(16)
+                        .usingConvertsTo(Items.GLASS_BOTTLE)
+                        .food(
+                                new FoodProperties.Builder()
+                                        .nutrition(nutrition)
+                                        .saturationModifier(saturationModifier)
+                                        .alwaysEdible()
+                                        .build(),
+                                Consumables.DEFAULT_DRINK
+                        )
+        );
     }
+
+    private static Supplier<Item> registerFood (String path, int nutrition, float saturationModifier) {
+        return Services.REGISTRY.registerItem(
+                path,
+                Item::new,
+                () -> new Item.Properties()
+                        .setId(ResourceKey.create(Registries.ITEM, Constants.id(path)))
+                        .food(
+                                new FoodProperties.Builder()
+                                        .nutrition(nutrition)
+                                        .saturationModifier(saturationModifier)
+                                        .build()
+                        )
+        );
+    }
+
+    public static void init() {}
 }

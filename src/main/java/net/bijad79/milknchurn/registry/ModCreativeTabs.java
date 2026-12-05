@@ -9,22 +9,30 @@ import net.minecraft.world.item.Items;
 
 import java.util.function.Supplier;
 
+import static net.bijad79.milknchurn.registry.ModItems.*;
+
 public final class ModCreativeTabs {
 
     public static final Supplier<CreativeModeTab> MAIN_TAB = Services.REGISTRY.registerCreativeTab(
             "main",
             builder -> builder
                     .title(Component.translatable("itemGroup." + Constants.MOD_ID + ".main"))
-                    .icon(() -> new ItemStack(Items.MILK_BUCKET))
+                    .icon(() -> new ItemStack(BOTTLED_WHOLE_MILK.get()))
                     .displayItems((params, output) -> {
-                        // Phase 2+ items and blocks will be added here
+                        output.accept(BOTTLED_WHOLE_MILK.get());
+                        output.accept(RICH_HIGHLAND_MILK.get());
+                        output.accept(FRESH_GOAT_MILK.get());
+                        output.accept(CHOCOLATE_MILK.get());
+                        output.accept(BLUEBERRY_MILK.get());
+                        output.accept(STRAWBERRY_MILK.get());
+                        output.accept(BANANA_MILK.get());
+                        output.accept(BLUEBERRY.get());
+                        output.accept(STRAWBERRY.get());
+                        output.accept(BANANA.get());
                     })
     );
 
-    private ModCreativeTabs() {
-    }
+    private ModCreativeTabs() {}
 
-    public static void init() {
-        Constants.LOG.debug("Registered creative tabs for {}", Constants.MOD_ID);
-    }
+    public static void init() {}
 }
