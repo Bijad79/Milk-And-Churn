@@ -17,27 +17,27 @@ import java.util.function.Supplier;
 
 public final class ModItems {
 
-    public static final Supplier<Item> BOTTLED_WHOLE_MILK = registerDrink("bottled_whole_milk", 2, 0.2F);
-    public static final Supplier<Item> RICH_HIGHLAND_MILK = registerDrink("rich_highland_milk", 3, 0.3F);
-    public static final Supplier<Item> FRESH_GOAT_MILK = registerDrink("fresh_milk_goat", 2, 0.25F);
+    public static final Supplier<Item> BOTTLED_WHOLE_MILK = registerDrink(ModItemIds.BOTTLED_WHOLE_MILK, 2, 0.2F);
+    public static final Supplier<Item> RICH_HIGHLAND_MILK = registerDrink(ModItemIds.RICH_HIGHLAND_MILK, 3, 0.3F);
+    public static final Supplier<Item> FRESH_GOAT_MILK = registerDrink(ModItemIds.FRESH_GOAT_MILK, 2, 0.25F);
 
-    public static final Supplier<Item> CHOCOLATE_MILK = registerDrink("chocolate_milk", 4, 0.3F);
-    public static final Supplier<Item> BLUEBERRY_MILK = registerDrink("blueberry_milk", 4, 0.3F);
-    public static final Supplier<Item> STRAWBERRY_MILK = registerDrink("strawberry_milk", 4, 0.3F);
-    public static final Supplier<Item> BANANA_MILK = registerDrink("banana_milk", 4, 0.35F);
+    public static final Supplier<Item> CHOCOLATE_MILK = registerDrink(ModItemIds.CHOCOLATE_MILK, 4, 0.3F);
+    public static final Supplier<Item> BLUEBERRY_MILK = registerDrink(ModItemIds.BLUEBERRY_MILK, 4, 0.3F);
+    public static final Supplier<Item> STRAWBERRY_MILK = registerDrink(ModItemIds.STRAWBERRY_MILK, 4, 0.3F);
+    public static final Supplier<Item> BANANA_MILK = registerDrink(ModItemIds.BANANA_MILK, 4, 0.35F);
 
-    public static final Supplier<Item> BLUEBERRY = registerFood("blueberry", 2, 0.1F);
-    public static final Supplier<Item> STRAWBERRY = registerFood("strawberry", 2, 0.15F);
-    public static final Supplier<Item> BANANA = registerFood("banana", 3, 0.25F);
+    public static final Supplier<Item> BLUEBERRY = registerFood(ModItemIds.BLUEBERRY, 2, 0.1F);
+    public static final Supplier<Item> STRAWBERRY = registerFood(ModItemIds.STRAWBERRY, 2, 0.15F);
+    public static final Supplier<Item> BANANA = registerFood(ModItemIds.BANANA, 3, 0.25F);
 
     private ModItems() {}
 
-    private static Supplier<Item> registerDrink (String path, int nutrition, float saturationModifier) {
+    private static Supplier<Item> registerDrink (ResourceKey<Item> id, int nutrition, float saturationModifier) {
         return Services.REGISTRY.registerItem(
-                path,
+                id.identifier().getPath(),
                 Item::new,
                 () -> new Item.Properties()
-                        .setId(ResourceKey.create(Registries.ITEM, Constants.id(path)))
+                        .setId(id)
                         .stacksTo(16)
                         .usingConvertsTo(Items.GLASS_BOTTLE)
                         .food(
@@ -51,12 +51,12 @@ public final class ModItems {
         );
     }
 
-    private static Supplier<Item> registerFood (String path, int nutrition, float saturationModifier) {
+    private static Supplier<Item> registerFood (ResourceKey<Item> id, int nutrition, float saturationModifier) {
         return Services.REGISTRY.registerItem(
-                path,
+                id.identifier().getPath(),
                 Item::new,
                 () -> new Item.Properties()
-                        .setId(ResourceKey.create(Registries.ITEM, Constants.id(path)))
+                        .setId(id)
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(nutrition)

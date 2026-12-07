@@ -1,0 +1,33 @@
+package net.bijad79.milknchurn.platform.neoforge.datagen;
+
+//? if neoforge {
+import net.bijad79.milknchurn.Constants;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.data.PackOutput;
+
+import static net.bijad79.milknchurn.registry.ModItems.*;
+
+public class ModModelProvider extends ModelProvider {
+
+    public ModModelProvider(PackOutput output) {
+        super(output, Constants.MOD_ID);
+    }
+
+    @Override
+    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        itemModels.generateFlatItem(BOTTLED_WHOLE_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(RICH_HIGHLAND_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(FRESH_GOAT_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(CHOCOLATE_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(BLUEBERRY_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(STRAWBERRY_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(BANANA_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(BLUEBERRY.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(STRAWBERRY.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(BANANA.get(), ModelTemplates.FLAT_ITEM);
+    }
+}
+//?}
