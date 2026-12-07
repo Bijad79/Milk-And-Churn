@@ -31,6 +31,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
         DATA_COMPONENTS.register(eventBus);
         BLOCKS.register(eventBus);
         ITEMS.register(eventBus);
+        CREATIVE_MODE_TABS.register(eventBus);
     }
 
     @Override

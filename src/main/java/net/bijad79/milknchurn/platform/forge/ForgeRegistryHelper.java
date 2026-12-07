@@ -32,6 +32,7 @@ public class ForgeRegistryHelper implements IRegistryHelper {
         DATA_COMPONENTS.register(modBusGroup);
         BLOCKS.register(modBusGroup);
         ITEMS.register(modBusGroup);
+        CREATIVE_MODE_TABS.register(modBusGroup);
     }
 
     @Override
