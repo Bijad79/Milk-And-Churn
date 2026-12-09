@@ -19,12 +19,14 @@ public class ForgeEntrypoint {
         PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(ForgeEntrypoint::onEntityInteract);
     }
 
-    public static void onEntityInteract(PlayerInteractEvent.EntityInteractSpecific event) {
+    public static boolean onEntityInteract(PlayerInteractEvent.EntityInteractSpecific event) {
         InteractionResult result = MilkInteractionHandler.tryBottleMilk(event.getEntity(), event.getHand(), event.getTarget());
 
         if (result.consumesAction()) {
             event.setCancellationResult(result);
+            return true;
         }
+        return false;
     }
 }
 //?} else if forge && >=1.21.6 {
