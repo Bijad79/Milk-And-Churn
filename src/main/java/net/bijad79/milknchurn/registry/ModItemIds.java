@@ -2,7 +2,6 @@ package net.bijad79.milknchurn.registry;
 
 import net.bijad79.milknchurn.Constants;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 
@@ -20,6 +19,6 @@ public class ModItemIds {
     public static final ResourceKey<Item> BANANA = create("banana");
 
     private static ResourceKey<Item> create(String name) {
-        return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Constants.MOD_ID,  name));
+        return ResourceKey.create(Registries.ITEM, Constants.id(name));
     }
 }
