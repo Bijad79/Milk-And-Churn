@@ -13,12 +13,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @Mod(Constants.MOD_ID)
 public class NeoForgeEntrypoint {
-
     public NeoForgeEntrypoint(IEventBus eventBus) {
         Constants.LOG.info("Hello NeoForge world!");
         CommonClass.init();
         NeoForgeRegistryHelper.register(eventBus);
-        eventBus.addListener(NeoForgeDatagen::gatherData);
+        NeoForgeDatagen.register(eventBus);
         NeoForge.EVENT_BUS.addListener(NeoForgeEntrypoint::onEntityInteract);
     }
 

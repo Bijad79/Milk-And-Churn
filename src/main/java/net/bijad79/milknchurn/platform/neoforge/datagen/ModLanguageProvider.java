@@ -6,11 +6,11 @@ import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
 import static net.bijad79.milknchurn.registry.ModItems.*;
+import static net.bijad79.milknchurn.registry.ModBlocks.*;
 
 public class ModLanguageProvider extends LanguageProvider {
-
-    public ModLanguageProvider(PackOutput output) {
-        super(output, Constants.MOD_ID, "en_us");
+    public ModLanguageProvider(PackOutput output, String locale) {
+        super(output, Constants.MOD_ID, locale);
     }
 
     @Override
@@ -27,6 +27,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(BLUEBERRY, "Blueberry");
         addItem(STRAWBERRY, "Strawberry");
         addItem(BANANA, "Banana");
+        addBlock(MILK_MIXER, "Milk Mixer");
     }
 }
 //?}

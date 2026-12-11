@@ -5,13 +5,15 @@ import net.bijad79.milknchurn.Constants;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
 
 import static net.bijad79.milknchurn.registry.ModItems.*;
+import static net.bijad79.milknchurn.registry.ModBlocks.*;
 
 public class ModModelProvider extends ModelProvider {
-
     public ModModelProvider(PackOutput output) {
         super(output, Constants.MOD_ID);
     }
@@ -28,6 +30,10 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(BLUEBERRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(STRAWBERRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(BANANA.get(), ModelTemplates.FLAT_ITEM);
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(MILK_MIXER.get(),
+                BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(MILK_MIXER.get()))).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
+        );
     }
 }
 //?}
