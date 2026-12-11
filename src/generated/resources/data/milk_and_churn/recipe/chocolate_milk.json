@@ -1,0 +1,8 @@
+{
+  "type": "milk_and_churn:milk_mixing",
+  "flavor": "minecraft:cocoa_beans",
+  "milk": "milk_and_churn:bottled_whole_milk",
+  "output": {
+    "id": "milk_and_churn:chocolate_milk"
+  }
+}

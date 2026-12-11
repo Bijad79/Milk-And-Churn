@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "milk_and_churn:block/milk_mixer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "milk_and_churn:block/milk_mixer"
+    },
+    "facing=south": {
+      "model": "milk_and_churn:block/milk_mixer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "milk_and_churn:block/milk_mixer",
+      "y": 270
+    }
+  }
+}

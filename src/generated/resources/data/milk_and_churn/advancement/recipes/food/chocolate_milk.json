@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bottled_whole_milk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "milk_and_churn:bottled_whole_milk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "milk_and_churn:chocolate_milk"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bottled_whole_milk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "milk_and_churn:chocolate_milk"
+    ]
+  }
+}
