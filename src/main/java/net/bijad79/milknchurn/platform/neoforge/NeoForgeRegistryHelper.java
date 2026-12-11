@@ -7,38 +7,57 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Collection;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
 
 public class NeoForgeRegistryHelper implements IRegistryHelper {
-
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Constants.MOD_ID);
+
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(Registries.BLOCK, Constants.MOD_ID);
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Constants.MOD_ID);
+
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(Registries.ITEM, Constants.MOD_ID);
+
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
+
+    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =
+            DeferredRegister.create(Registries.RECIPE_TYPE, Constants.MOD_ID);
+
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, Constants.MOD_ID);
 
     public static void register(IEventBus eventBus) {
         DATA_COMPONENTS.register(eventBus);
         BLOCKS.register(eventBus);
+        BLOCK_ENTITIES.register(eventBus);
         ITEMS.register(eventBus);
         CREATIVE_MODE_TABS.register(eventBus);
+        RECIPE_TYPES.register(eventBus);
+        RECIPE_SERIALIZERS.register(eventBus);
     }
 
     @Override
-    public <T> Supplier<DataComponentType<T>> registerDataComponent(
-            String path,
-            UnaryOperator<DataComponentType.Builder<T>> builderOperator
-    ) {
+    public <T> Supplier<DataComponentType<T>> registerDataComponent(String path, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
         return DATA_COMPONENTS.registerComponentType(path, builderOperator);
     }
 
@@ -52,6 +71,18 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     }
 
     @Override
+    public final <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(
+            String path,
+            BlockEntityFactory<T> factory,
+            Collection<Supplier<? extends Block>> validBlocks
+    ) {
+        return BLOCK_ENTITIES.register(path, () -> {
+            Set<Block> blocks = validBlocks.stream().map(Supplier::get).collect(Collectors.toSet());
+            return new BlockEntityType<>(factory::create, blocks);
+        });
+    }
+
+    @Override
     public <T extends Item> Supplier<T> registerItem(
             String path,
             Function<Item.Properties, T> factory,
@@ -61,10 +92,18 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     }
 
     @Override
-    public Supplier<CreativeModeTab> registerCreativeTab(
-            String path, UnaryOperator<CreativeModeTab.Builder> builderOperator
-    ) {
+    public Supplier<CreativeModeTab> registerCreativeTab(String path, UnaryOperator<CreativeModeTab.Builder> builderOperator) {
         return CREATIVE_MODE_TABS.register(path, () -> builderOperator.apply(CreativeModeTab.builder()).build());
+    }
+
+    @Override
+    public <T extends Recipe<?>> Supplier<RecipeType<T>> registerRecipeType(String path) {
+        return RECIPE_TYPES.register(path, () -> RecipeType.simple(Constants.id(path)));
+    }
+
+    @Override
+    public <T extends RecipeSerializer<?>> Supplier<T> registerRecipeSerializer(String path, Supplier<T> serializerSupplier) {
+        return RECIPE_SERIALIZERS.register(path, serializerSupplier);
     }
 }
 //?}
