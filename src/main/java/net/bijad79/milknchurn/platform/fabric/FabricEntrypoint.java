@@ -8,7 +8,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 
 public class FabricEntrypoint implements ModInitializer {
-
     @Override
     public void onInitialize() {
         Constants.LOG.info("Hello Fabric world!");

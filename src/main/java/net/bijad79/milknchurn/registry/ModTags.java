@@ -6,10 +6,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
-public class ModTags {
-
+public final class ModTags {
     public static class Items {
-
         public static final TagKey<Item> MILK_BOTTLES = modTag("milk_bottles");
         public static final TagKey<Item> FLAVORED_MILKS = modTag("flavored_milks");
         public static final TagKey<Item> BLUEBERRIES = commonTag("fruits/blueberry");

@@ -16,9 +16,6 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 
 public class MilkInteractionHandler {
-
-    private MilkInteractionHandler() {}
-
     public static InteractionResult tryBottleMilk(Player player, InteractionHand hand, Entity entity) {
         if (player.isSpectator()) {
             return InteractionResult.PASS;
@@ -52,4 +49,6 @@ public class MilkInteractionHandler {
 
         return InteractionResult.SUCCESS;
     }
+
+    private MilkInteractionHandler() {}
 }

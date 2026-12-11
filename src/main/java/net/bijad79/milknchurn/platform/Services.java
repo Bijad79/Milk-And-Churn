@@ -7,7 +7,6 @@ import net.bijad79.milknchurn.platform.services.IRegistryHelper;
 import java.util.ServiceLoader;
 
 public class Services {
-
     public static final IPlatformHelper PLATFORM = load(IPlatformHelper.class);
     public static final IRegistryHelper REGISTRY = load(IRegistryHelper.class);
 
