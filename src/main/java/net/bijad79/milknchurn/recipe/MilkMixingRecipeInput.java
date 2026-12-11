@@ -1,0 +1,20 @@
+package net.bijad79.milknchurn.recipe;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeInput;
+
+public record MilkMixingRecipeInput(ItemStack milk, ItemStack flavor) implements RecipeInput {
+    @Override
+    public ItemStack getItem(int index) {
+        return switch (index) {
+            case 0 -> milk;
+            case 1 -> flavor;
+            default -> throw new IllegalArgumentException("No item for index " + index);
+        };
+    }
+
+    @Override
+    public int size() {
+        return 2;
+    }
+}
