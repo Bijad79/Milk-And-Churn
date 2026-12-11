@@ -5,14 +5,13 @@ import net.bijad79.milknchurn.platform.Services;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 import java.util.function.Supplier;
 
 import static net.bijad79.milknchurn.registry.ModItems.*;
+import static net.bijad79.milknchurn.registry.ModBlocks.*;
 
 public final class ModCreativeTabs {
-
     public static final Supplier<CreativeModeTab> MAIN_TAB = Services.REGISTRY.registerCreativeTab(
             "main",
             builder -> builder
@@ -29,6 +28,7 @@ public final class ModCreativeTabs {
                         output.accept(BLUEBERRY.get());
                         output.accept(STRAWBERRY.get());
                         output.accept(BANANA.get());
+                        output.accept(MILK_MIXER.get().asItem());
                     })
     );
 
