@@ -15,7 +15,7 @@ public final class ModTags {
         public static final TagKey<Item> BANANAS = commonTag("fruits/banana");
 
         private static TagKey<Item> modTag(String path) {
-            return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Constants.MOD_ID, path));
+            return TagKey.create(Registries.ITEM, Constants.id(path));
         }
 
         private static TagKey<Item> commonTag(String path) {

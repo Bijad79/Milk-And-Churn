@@ -4,23 +4,40 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.bijad79.milknchurn.registry.ModRecipes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
-public record MilkMixingRecipe(Ingredient milk, Ingredient flavor, ItemStackTemplate output) implements Recipe<MilkMixingRecipeInput> {
-    public static final MapCodec<MilkMixingRecipe> CODEC = RecordCodecBuilder.mapCodec(
-            inst -> inst.group(
+public record MilkMixingRecipe(Ingredient milk, Ingredient flavor, ItemStackTemplate output, int liquidColor) implements Recipe<MilkMixingRecipeInput> {
+    public static final int DEFAULT_LIQUID_COLOR = 0xFFF2E6D8;
+
+    public static final MapCodec<MilkMixingRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
             Ingredient.CODEC.fieldOf("milk").forGetter(MilkMixingRecipe::milk),
             Ingredient.CODEC.fieldOf("flavor").forGetter(MilkMixingRecipe::flavor),
-            ItemStackTemplate.CODEC.fieldOf("output").forGetter(MilkMixingRecipe::output)).apply(inst, MilkMixingRecipe::new));
+            ItemStackTemplate.CODEC.fieldOf("output").forGetter(MilkMixingRecipe::output),
+            ExtraCodecs.STRING_RGB_COLOR.optionalFieldOf("liquid_color", DEFAULT_LIQUID_COLOR).forGetter(MilkMixingRecipe::liquidColor))
+            .apply(inst, MilkMixingRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, MilkMixingRecipe> STREAM_CODEC = StreamCodec.composite(
-                    Ingredient.CONTENTS_STREAM_CODEC, MilkMixingRecipe::milk,
-                    Ingredient.CONTENTS_STREAM_CODEC, MilkMixingRecipe::flavor,
-                    ItemStackTemplate.STREAM_CODEC, MilkMixingRecipe::output, MilkMixingRecipe::new);
+            Ingredient.CONTENTS_STREAM_CODEC, MilkMixingRecipe::milk,
+            Ingredient.CONTENTS_STREAM_CODEC, MilkMixingRecipe::flavor,
+            ItemStackTemplate.STREAM_CODEC, MilkMixingRecipe::output,
+            ByteBufCodecs.INT, MilkMixingRecipe::liquidColor,
+            MilkMixingRecipe::new
+    );
+
+    public MilkMixingRecipe {
+        liquidColor = ARGB.opaque(liquidColor);
+    }
+
+    public MilkMixingRecipe(Ingredient milk, Ingredient flavor, ItemStackTemplate output) {
+        this(milk, flavor, output, DEFAULT_LIQUID_COLOR);
+    }
 
     @Override
     public boolean matches(MilkMixingRecipeInput input, Level level) {
@@ -60,5 +77,10 @@ public record MilkMixingRecipe(Ingredient milk, Ingredient flavor, ItemStackTemp
     @Override
     public RecipeBookCategory recipeBookCategory() {
         return RecipeBookCategories.CRAFTING_MISC;
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return true;
     }
 }

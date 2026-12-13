@@ -17,7 +17,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModIds.MILK_MIXER.block());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModIds.WOODEN_MILK_MIXER.block());
     }
 }
 //?}

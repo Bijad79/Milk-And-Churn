@@ -8,14 +8,22 @@ import net.minecraft.world.InteractionResult;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 @Mod(Constants.MOD_ID)
 public class ForgeEntrypoint {
     public ForgeEntrypoint(FMLJavaModLoadingContext context) {
         Constants.LOG.info("Hello Forge world!");
         CommonClass.init();
+
         ForgeRegistryHelper.register(context.getModBusGroup());
         PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(ForgeEntrypoint::onEntityInteract);
+
+        //? if >=26.1 {
+        if (FMLEnvironment.dist.isClient()) {
+            ForgeClientEvents.register();
+        }
+        //?}
     }
 
     public static boolean onEntityInteract(PlayerInteractEvent.EntityInteractSpecific event) {

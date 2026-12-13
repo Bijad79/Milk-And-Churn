@@ -25,7 +25,7 @@ public final class ModItems {
     public static final Supplier<Item> STRAWBERRY = registerFood(ModIds.STRAWBERRY, 2, 0.15F);
     public static final Supplier<Item> BANANA = registerFood(ModIds.BANANA, 3, 0.25F);
 
-    private static Supplier<Item> registerDrink (ResourceKey<Item> id, int nutrition, float saturationModifier) {
+    private static Supplier<Item> registerDrink(ResourceKey<Item> id, int nutrition, float saturationModifier) {
         return Services.REGISTRY.registerItem(
                 id.identifier().getPath(),
                 Item::new,
@@ -44,7 +44,7 @@ public final class ModItems {
         );
     }
 
-    private static Supplier<Item> registerFood (ResourceKey<Item> id, int nutrition, float saturationModifier) {
+    private static Supplier<Item> registerFood(ResourceKey<Item> id, int nutrition, float saturationModifier) {
         return Services.REGISTRY.registerItem(
                 id.identifier().getPath(),
                 Item::new,

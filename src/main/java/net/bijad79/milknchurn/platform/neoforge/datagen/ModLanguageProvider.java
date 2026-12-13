@@ -2,6 +2,7 @@ package net.bijad79.milknchurn.platform.neoforge.datagen;
 
 //? if neoforge {
 import net.bijad79.milknchurn.Constants;
+import net.bijad79.milknchurn.registry.ModTags;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -15,8 +16,6 @@ public class ModLanguageProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        add("itemGroup." + Constants.MOD_ID + ".main", "Milk & Churn");
-
         addItem(BOTTLED_WHOLE_MILK, "Bottled Whole Milk");
         addItem(RICH_HIGHLAND_MILK, "Rich Highland Milk");
         addItem(FRESH_GOAT_MILK, "Fresh Goat Milk");
@@ -27,7 +26,15 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(BLUEBERRY, "Blueberry");
         addItem(STRAWBERRY, "Strawberry");
         addItem(BANANA, "Banana");
-        addBlock(MILK_MIXER, "Milk Mixer");
+        addBlock(WOODEN_MILK_MIXER, "Wooden Milk Mixer");
+
+        add("itemGroup." + Constants.MOD_ID + ".main", Constants.MOD_NAME);
+
+        add(ModTags.Items.MILK_BOTTLES, "Milk Bottles");
+        add(ModTags.Items.FLAVORED_MILKS, "Flavored Milks");
+        add(ModTags.Items.BLUEBERRIES, "Blueberries");
+        add(ModTags.Items.STRAWBERRIES, "Strawberries");
+        add(ModTags.Items.BANANAS, "Bananas");
     }
 }
 //?}

@@ -28,7 +28,7 @@ public final class ModCreativeTabs {
                         output.accept(BLUEBERRY.get());
                         output.accept(STRAWBERRY.get());
                         output.accept(BANANA.get());
-                        output.accept(MILK_MIXER.get().asItem());
+                        output.accept(WOODEN_MILK_MIXER.get().asItem());
                     })
     );
 

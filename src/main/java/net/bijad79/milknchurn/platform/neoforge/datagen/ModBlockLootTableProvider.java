@@ -18,7 +18,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(ModBlocks.MILK_MIXER.get());
+        dropSelf(ModBlocks.WOODEN_MILK_MIXER.get());
     }
 
     @Override

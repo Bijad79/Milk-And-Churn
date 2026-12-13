@@ -18,7 +18,7 @@ public final class ModIds {
     public static final ResourceKey<Item> STRAWBERRY = createItem("strawberry");
     public static final ResourceKey<Item> BANANA = createItem("banana");
 
-    public static final BlockItem MILK_MIXER = createBlockItem("milk_mixer");
+    public static final BlockItem WOODEN_MILK_MIXER = createBlockItem("wooden_milk_mixer");
 
     private static ResourceKey<Item> createItem(String path) {
         return ResourceKey.create(Registries.ITEM, Constants.id(path));

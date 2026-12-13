@@ -8,11 +8,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "milk_and_churn:milk_mixer"
+          "name": "milk_and_churn:wooden_milk_mixer"
         }
       ],
       "rolls": 1
     }
   ],
-  "random_sequence": "milk_and_churn:blocks/milk_mixer"
+  "random_sequence": "milk_and_churn:blocks/wooden_milk_mixer"
 }

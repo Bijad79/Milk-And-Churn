@@ -1,7 +1,7 @@
 package net.bijad79.milknchurn.registry;
 
 import net.bijad79.milknchurn.platform.Services;
-import net.bijad79.milknchurn.platform.block.MilkMixerBlock;
+import net.bijad79.milknchurn.block.WoodenMilkMixerBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -12,10 +12,10 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public final class ModBlocks {
-    public static final Supplier<Block> MILK_MIXER = registerBlock(
-            ModIds.MILK_MIXER,
-            MilkMixerBlock::new,
-            () -> BlockBehaviour.Properties.of().setId(ModIds.MILK_MIXER.block()).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
+    public static final Supplier<Block> WOODEN_MILK_MIXER = registerBlock(
+            ModIds.WOODEN_MILK_MIXER,
+            WoodenMilkMixerBlock::new,
+            () -> BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.WOOD).noOcclusion());
 
     private static <T extends Block> Supplier<T> registerBlock(ModIds.BlockItem id, Function<BlockBehaviour.Properties, T> function, Supplier<BlockBehaviour.Properties> properties) {
         Supplier<T> block = Services.REGISTRY.registerBlock(id.block().identifier().getPath(), function, () -> properties.get().setId(id.block()));

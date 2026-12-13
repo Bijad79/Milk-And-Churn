@@ -7,6 +7,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -19,7 +20,7 @@ public class MilkMixingRecipeBuilder implements RecipeBuilder {
     private final Ingredient milk;
     private final Ingredient flavor;
     private final RecipeUnlockAdvancementBuilder advancementBuilder = new RecipeUnlockAdvancementBuilder();
-    private @Nullable String group;
+    private int liquidColor = MilkMixingRecipe.DEFAULT_LIQUID_COLOR;
 
     private MilkMixingRecipeBuilder(RecipeCategory category, Ingredient milk, Ingredient flavor, ItemStackTemplate result) {
         this.category = category;
@@ -36,15 +37,19 @@ public class MilkMixingRecipeBuilder implements RecipeBuilder {
         return new MilkMixingRecipeBuilder(category, milk, flavor, new ItemStackTemplate(result.asItem()));
     }
 
+    public MilkMixingRecipeBuilder liquidColor(int liquidColor) {
+        this.liquidColor = ARGB.opaque(liquidColor);
+        return this;
+    }
+
     @Override
-    public RecipeBuilder unlockedBy(String name, Criterion<?> criterion) {
+    public MilkMixingRecipeBuilder unlockedBy(String name, Criterion<?> criterion) {
         advancementBuilder.unlockedBy(name, criterion);
         return this;
     }
 
     @Override
-    public RecipeBuilder group(@Nullable String group) {
-        this.group = group;
+    public MilkMixingRecipeBuilder group(@Nullable String group) {
         return this;
     }
 
@@ -55,7 +60,7 @@ public class MilkMixingRecipeBuilder implements RecipeBuilder {
 
     @Override
     public void save(RecipeOutput output, ResourceKey<Recipe<?>> id) {
-        MilkMixingRecipe recipe = new MilkMixingRecipe(this.milk, this.flavor, this.result);
+        MilkMixingRecipe recipe = new MilkMixingRecipe(this.milk, this.flavor, this.result, this.liquidColor);
         output.accept(id, recipe, this.advancementBuilder.build(output, id, this.category));
     }
 }
