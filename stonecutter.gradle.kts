@@ -1,4 +1,4 @@
-stonecutter active "26.3-forge"
+stonecutter active "26.3-neoforge"
 
 stonecutter parameters {
     val (version, loader) = current.project.split('-', limit = 2)
