@@ -42,11 +42,8 @@ public class MilkInteractionHandler {
             return InteractionResult.PASS;
         }
 
-        if (!player.level().isClientSide()) {
-            player.level().playSound(null, entity.blockPosition(), soundEvent, SoundSource.PLAYERS, 1.0F, 1.0F);
-            player.setItemInHand(hand, ItemUtils.createFilledResult(itemStack, player, new ItemStack(milkItem)));
-        }
-
+        player.playSound(soundEvent, 1.0F, 1.0F);
+        player.setItemInHand(hand, ItemUtils.createFilledResult(itemStack, player, milkItem.getDefaultInstance()));
         return InteractionResult.SUCCESS;
     }
 
