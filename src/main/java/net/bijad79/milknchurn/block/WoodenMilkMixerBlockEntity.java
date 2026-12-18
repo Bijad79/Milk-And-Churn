@@ -43,6 +43,7 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity {
     private static final int MILK_SLOT = 0;
     private static final int FLAVOR_SLOT = 1;
     private static final int CRANK_EVENT_ID = 1;
+    private static final int RESET_CRANK_EVENT_ID = 2;
 
     private static final RecipeManager.CachedCheck<MilkMixingRecipeInput, MilkMixingRecipe> RECIPE_CHECK =
             RecipeManager.createCheck(ModRecipes.MILK_MIXING_TYPE.get());
@@ -127,8 +128,14 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity {
 
         ItemStack extracted = this.items.get(slot);
         this.items.set(slot, ItemStack.EMPTY);
+
+        boolean wasCranked = this.cranks > 0;
         resetProgress();
         sync();
+
+        if (wasCranked) {
+            level.blockEvent(this.worldPosition, this.getBlockState().getBlock(), RESET_CRANK_EVENT_ID, 0);
+        }
 
         player.getInventory().placeItemBackInInventory(extracted, Prediction.SERVER_ONLY);
         level.playSound(null, this.worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 0.85F);
@@ -170,6 +177,10 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity {
     public boolean triggerEvent(int id, int param) {
         if (id == CRANK_EVENT_ID) {
             this.targetAnimAngle += 90.0f;
+            return true;
+        }
+        if (id == RESET_CRANK_EVENT_ID) {
+            this.targetAnimAngle = Mth.floor(this.targetAnimAngle / 360.0f) * 360.0f;
             return true;
         }
         return super.triggerEvent(id, param);
