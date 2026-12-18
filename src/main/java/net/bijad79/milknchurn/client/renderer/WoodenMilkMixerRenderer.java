@@ -32,14 +32,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 public class WoodenMilkMixerRenderer implements BlockEntityRenderer<WoodenMilkMixerBlockEntity, WoodenMilkMixerRenderer.State> {
-    public static final ModelLayerLocation LAYER_LOCATION =
-            new ModelLayerLocation(Constants.id("wooden_milk_mixer"), "main");
-
-    private static final RenderType WOOD_RENDER_TYPE =
-            RenderTypes.entityCutout(Identifier.withDefaultNamespace("textures/block/spruce_planks.png"));
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Constants.id("wooden_milk_mixer"), "main");
+    private static final RenderType WOOD_RENDER_TYPE = RenderTypes.entityCutout(Identifier.withDefaultNamespace("textures/block/spruce_planks.png"));
     private static final RenderType LIQUID_RENDER_TYPE = RenderTypes.entityTranslucent(Identifier.withDefaultNamespace("textures/atlas/blocks.png"));
-    private static final SpriteId WATER_STILL_SPRITE =
-            new SpriteMapper(Identifier.withDefaultNamespace("textures/atlas/blocks.png"), "block").defaultNamespaceApply("water_still");
+    private static final SpriteId WATER_STILL_SPRITE = new SpriteMapper(Identifier.withDefaultNamespace("textures/atlas/blocks.png"), "block").defaultNamespaceApply("water_still");
 
     private static final float LIQUID_MIN_XZ = 3.0f / 16.0f;
     private static final float LIQUID_MAX_XZ = 13.0f / 16.0f;

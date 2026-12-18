@@ -5,7 +5,11 @@ import net.bijad79.milknchurn.recipe.MilkMixingRecipeInput;
 import net.bijad79.milknchurn.registry.ModBlockEntities;
 import net.bijad79.milknchurn.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
+//? if >=26.4 {
+/*import net.minecraft.core.HolderGetter;
+*///?} else {
 import net.minecraft.core.HolderLookup;
+//?}
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -72,7 +76,11 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity {
     }
 
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         return this.saveCustomOnly(registries);
     }
 
@@ -184,7 +192,7 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity {
     }
 
     public float getFillProgress() {
-        return Mth.clamp((float) this.items.get(MILK_SLOT).getCount() / MAX_BATCH, 0.0f, 1.0f);
+        return Math.clamp((float) this.items.get(MILK_SLOT).getCount() / MAX_BATCH, 0.0f, 1.0f);
     }
 
     public boolean hasItems() {
@@ -192,14 +200,11 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity {
     }
 
     public boolean canCrank() {
-        return this.cranks < MAX_CRANKS
-                && !this.items.get(MILK_SLOT).isEmpty()
-                && !this.items.get(FLAVOR_SLOT).isEmpty();
+        return this.cranks < MAX_CRANKS && !this.items.get(MILK_SLOT).isEmpty() && !this.items.get(FLAVOR_SLOT).isEmpty();
     }
 
     public boolean canAcceptAnyMore() {
-        return this.cranks == 0
-                && (!isSlotFull(MILK_SLOT) || !isSlotFull(FLAVOR_SLOT));
+        return this.cranks == 0 && (!isSlotFull(MILK_SLOT) || !isSlotFull(FLAVOR_SLOT));
     }
 
     public int getLiquidColor() {
@@ -231,14 +236,10 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity {
             if (!(holder.value() instanceof MilkMixingRecipe recipe)) {
                 continue;
             }
-            if (recipe.milk().test(stack)
-                    && (currentFlavor.isEmpty() || recipe.flavor().test(currentFlavor))
-                    && canAcceptInSlot(MILK_SLOT, stack)) {
+            if (recipe.milk().test(stack) && (currentFlavor.isEmpty() || recipe.flavor().test(currentFlavor)) && canAcceptInSlot(MILK_SLOT, stack)) {
                 return MILK_SLOT;
             }
-            if (recipe.flavor().test(stack)
-                    && (currentMilk.isEmpty() || recipe.milk().test(currentMilk))
-                    && canAcceptInSlot(FLAVOR_SLOT, stack)) {
+            if (recipe.flavor().test(stack) && (currentMilk.isEmpty() || recipe.milk().test(currentMilk)) && canAcceptInSlot(FLAVOR_SLOT, stack)) {
                 return FLAVOR_SLOT;
             }
         }
@@ -247,16 +248,12 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity {
 
     private boolean isSlotFull(int slot) {
         ItemStack existing = this.items.get(slot);
-        return !existing.isEmpty()
-                && (existing.getCount() >= MAX_BATCH || existing.getCount() >= existing.getMaxStackSize());
+        return !existing.isEmpty() && (existing.getCount() >= MAX_BATCH || existing.getCount() >= existing.getMaxStackSize());
     }
 
     private boolean canAcceptInSlot(int slot, ItemStack stack) {
         ItemStack existing = this.items.get(slot);
-        return existing.isEmpty()
-                || (existing.getCount() < MAX_BATCH
-                && existing.getCount() < existing.getMaxStackSize()
-                && ItemStack.isSameItemSameComponents(existing, stack));
+        return existing.isEmpty() || (existing.getCount() < MAX_BATCH && existing.getCount() < existing.getMaxStackSize() && ItemStack.isSameItemSameComponents(existing, stack));
     }
 
     private void insertIntoSlot(int slot, ItemStack stack) {

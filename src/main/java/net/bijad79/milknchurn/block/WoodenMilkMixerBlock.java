@@ -45,7 +45,7 @@ public class WoodenMilkMixerBlock extends HorizontalDirectionalBlock implements 
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide() && type == ModBlockEntities.WOODEN_MILK_MIXER.get()) {
-            return (lvl, pos, st, be) -> ((WoodenMilkMixerBlockEntity) be).tickClient();
+            return (_, _, _, be) -> ((WoodenMilkMixerBlockEntity) be).tickClient();
         }
         return null;
     }

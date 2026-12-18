@@ -23,6 +23,7 @@ stonecutter {
 
         // Add more Minecraft versions here later, e.g. match("26.2", "fabric", "neoforge")
         match("26.3", "fabric", "neoforge", "forge")
+        match("26.4", "fabric", "neoforge", "forge")
         vcsVersion = "26.3-neoforge"
     }
 }

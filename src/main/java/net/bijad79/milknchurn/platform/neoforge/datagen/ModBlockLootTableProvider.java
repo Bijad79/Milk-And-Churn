@@ -1,6 +1,6 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
-//? if neoforge {
+//? if neoforge && <26.4 {
 import net.bijad79.milknchurn.platform.neoforge.NeoForgeRegistryHelper;
 import net.bijad79.milknchurn.registry.ModBlocks;
 import net.minecraft.core.Holder;

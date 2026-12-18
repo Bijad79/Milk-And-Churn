@@ -1,6 +1,6 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
-//? if neoforge {
+//? if neoforge && <26.4 {
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;

@@ -4,7 +4,9 @@ package net.bijad79.milknchurn.platform.neoforge;
 import net.bijad79.milknchurn.CommonClass;
 import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.event.MilkInteractionHandler;
+//? if <26.4 {
 import net.bijad79.milknchurn.platform.neoforge.datagen.NeoForgeDatagen;
+//?}
 import net.minecraft.world.InteractionResult;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.IEventBus;
@@ -17,7 +19,9 @@ public class NeoForgeEntrypoint {
         Constants.LOG.info("Hello NeoForge world!");
         CommonClass.init();
         NeoForgeRegistryHelper.register(eventBus);
+        //? if <26.4 {
         NeoForgeDatagen.register(eventBus);
+        //?}
         NeoForge.EVENT_BUS.addListener(NeoForgeEntrypoint::onEntityInteract);
     }
 
