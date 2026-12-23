@@ -1,0 +1,24 @@
+Copyright (c) 2026 Bijad ElHelaly (Bijad79)
+All Rights Reserved.
+
+This license applies to all visual and audio assets in this repository,
+including but not limited to textures, 3D models, animations, icons, and
+logos (generally under `src/main/resources/assets/`).
+
+You MAY NOT:
+- Copy, reuse, modify, or redistribute these assets in other mods, games,
+  or standalone projects.
+- Reupload or redistribute this mod's assets as your own work.
+
+Exceptions (permitted without prior written permission):
+1. Resource Packs: You may edit, upscale, restyle, and redistribute
+   derivatives of these textures and models in Minecraft resource packs,
+   provided you give clear credit to Bijad79 and link back to the
+   official mod page.
+2. Modpacks: You may include the unmodified mod jar in modpacks hosted
+   on Modrinth or CurseForge (or similar established platforms).
+3. Contributions: Translations (`lang/*.json`) and asset improvements
+   submitted via pull request to this repository are welcome and may be
+   distributed as part of Milk & Churn under these same terms.
+4. Media: Screenshots, videos, streams, and thumbnails featuring the mod
+   are allowed (credit appreciated).

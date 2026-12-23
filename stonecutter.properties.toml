@@ -1,0 +1,26 @@
+mod.id = "milk_and_churn"
+mod.name = "Milk & Churn"
+mod.author = "Bijad79"
+mod.group = "net.bijad79.milknchurn"
+mod.version = "0.1.0-alpha.1"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.20-SNAPSHOT"
+
+["26.4"]
+pack.format_field = '"min_format": [104, 0], "max_format": [104, 0]'
+
+[fabric."26.4"]
+mod.mc_compat = "~26.4"
+deps.fabric_api = "0.169.4+26.4"
+
+[neoforge."26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.neo_loader = "26.4.0.34-beta"
+deps.neo_loader_range = "[4,)"
+
+[forge."26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.forge = "67.0.8"
+deps.forge_loader_range = "[67,)"
+deps.eventbus = "7.0.7"
