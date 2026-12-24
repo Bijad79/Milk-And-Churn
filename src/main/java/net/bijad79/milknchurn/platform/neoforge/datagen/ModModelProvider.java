@@ -5,10 +5,14 @@ import net.bijad79.milknchurn.registry.ModBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
 
 import static net.bijad79.milknchurn.registry.ModItems.*;
+import static net.minecraft.client.data.models.BlockModelGenerators.ROTATION_HORIZONTAL_FACING;
+import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -28,7 +32,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(STRAWBERRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(BANANA.get(), ModelTemplates.FLAT_ITEM);
 
-        blockModels.createTrivialCube(ModBlocks.WOODEN_MILK_MIXER.get());
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.WOODEN_MILK_MIXER.get(),
+                plainVariant(ModelLocationUtils.getModelLocation(ModBlocks.WOODEN_MILK_MIXER.get()))).with(ROTATION_HORIZONTAL_FACING));
     }
 }
 //?}

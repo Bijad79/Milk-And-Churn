@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "milk_and_churn:block/wooden_milk_mixer"
-  }
-}
