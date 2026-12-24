@@ -24,3 +24,21 @@ mod.mc_compat = "[26.4, 26.5)"
 deps.forge = "67.0.8"
 deps.forge_loader_range = "[67,)"
 deps.eventbus = "7.0.7"
+
+["26.3"]
+pack.format_field = '"min_format": [97, 1], "max_format": [97, 1]'
+
+[fabric."26.3"]
+mod.mc_compat = "~26.3"
+deps.fabric_api = "0.170.0+26.3"
+
+[neoforge."26.3"]
+mod.mc_compat = "[26.3, 26.4)"
+deps.neo_loader = "26.3.0.119"
+deps.neo_loader_range = "[4,)"
+
+[forge."26.3"]
+mod.mc_compat = "[26.3, 26.4)"
+deps.forge = "66.1.13"
+deps.forge_loader_range = "[66,)"
+deps.eventbus = "7.0.6"

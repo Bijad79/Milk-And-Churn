@@ -1,6 +1,6 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
-//? if neoforge {
+//? if neoforge && 26.4 {
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;

@@ -1,6 +1,6 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
-//? if neoforge {
+//? if neoforge && 26.4 {
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public class NeoForgeDatagen {

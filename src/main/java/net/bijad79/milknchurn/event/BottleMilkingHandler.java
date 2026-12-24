@@ -14,8 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 
-public class MilkEventInteraction {
-    public static InteractionResult onBottleMilk(Player player, InteractionHand hand, Entity entity) {
+public class BottleMilkingHandler {
+    public static InteractionResult tryMilk(Player player, InteractionHand hand, Entity entity) {
         if (player.isSpectator()) {
             return InteractionResult.PASS;
         }
@@ -25,9 +25,6 @@ public class MilkEventInteraction {
             return InteractionResult.PASS;
         }
 
-        Item milkItem;
-        SoundEvent soundEvent;
-
         if (!entity.is(EntityTypes.COW) && !entity.is(EntityTypes.GOAT)) {
             return InteractionResult.PASS;
         }
@@ -35,6 +32,9 @@ public class MilkEventInteraction {
         if (entity instanceof LivingEntity livingEntity && livingEntity.isBaby()) {
             return InteractionResult.PASS;
         }
+
+        Item milkItem;
+        SoundEvent soundEvent;
 
         if (entity.is(EntityTypes.COW)) {
             milkItem = ModItems.BOTTLED_WHOLE_MILK.get();

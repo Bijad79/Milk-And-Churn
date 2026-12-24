@@ -1,6 +1,6 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
-//? if neoforge {
+//? if neoforge && 26.4 {
 import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.registry.keys.ModTags;
 import net.minecraft.data.PackOutput;

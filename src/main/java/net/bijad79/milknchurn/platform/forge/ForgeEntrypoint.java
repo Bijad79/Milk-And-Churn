@@ -3,7 +3,7 @@ package net.bijad79.milknchurn.platform.forge;
 //? if forge {
 /*import net.bijad79.milknchurn.CommonClass;
 import net.bijad79.milknchurn.Constants;
-import net.bijad79.milknchurn.event.MilkEventInteraction;
+import net.bijad79.milknchurn.event.BottleMilkingHandler;
 import net.minecraft.world.InteractionResult;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -19,7 +19,7 @@ public class ForgeEntrypoint {
     }
 
     private static boolean onBottleMilk(PlayerInteractEvent.EntityInteractSpecific event) {
-        InteractionResult result = MilkEventInteraction.onBottleMilk(event.getEntity(), event.getHand(), event.getTarget());
+        InteractionResult result = BottleMilkingHandler.tryMilk(event.getEntity(), event.getHand(), event.getTarget());
 
         if (result.consumesAction()) {
             event.setCancellationResult(result);
