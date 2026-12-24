@@ -77,9 +77,6 @@ java {
 
 sourceSets {
     main {
-        java {
-            exclude("**/platform/fabric/**", "**/platform/forge/**")
-        }
         resources {
             srcDir(rootProject.file("src/generated/resources"))
             exclude(".cache/**")

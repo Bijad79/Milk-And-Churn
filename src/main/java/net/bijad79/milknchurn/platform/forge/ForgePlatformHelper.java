@@ -1,7 +1,7 @@
 package net.bijad79.milknchurn.platform.forge;
 
 //? if forge {
-import net.bijad79.milknchurn.platform.services.IPlatformHelper;
+/*import net.bijad79.milknchurn.platform.services.IPlatformHelper;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLLoader;
 
@@ -27,4 +27,4 @@ public class ForgePlatformHelper implements IPlatformHelper {
         return !FMLLoader.isProduction();
     }
 }
-//?}
+*///?}

@@ -56,9 +56,6 @@ java {
 
 sourceSets {
     main {
-        java {
-            exclude("**/platform/neoforge/**", "**/platform/forge/**")
-        }
         resources {
             srcDir(rootProject.file("src/generated/resources"))
             exclude(".cache/**")

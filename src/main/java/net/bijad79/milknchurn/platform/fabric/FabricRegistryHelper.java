@@ -1,7 +1,7 @@
 package net.bijad79.milknchurn.platform.fabric;
 
 //? if fabric {
-import net.bijad79.milknchurn.Constants;
+/*import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.platform.services.IRegistryHelper;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -35,4 +35,4 @@ public class FabricRegistryHelper implements IRegistryHelper {
         return () -> tab;
     }
 }
-//?}
+*///?}

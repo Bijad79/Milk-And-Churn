@@ -1,7 +1,7 @@
 package net.bijad79.milknchurn.platform.forge;
 
 //? if forge {
-import net.bijad79.milknchurn.Constants;
+/*import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.platform.services.IRegistryHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
@@ -43,4 +43,4 @@ public class ForgeRegistryHelper implements IRegistryHelper {
         return CREATIVE_MODE_TABS.register(path, () -> builderOperator.apply(CreativeModeTab.builder()).build());
     }
 }
-//?}
+*///?}
