@@ -2,6 +2,7 @@ package net.bijad79.milknchurn.platform.neoforge.datagen;
 
 //? if neoforge && 26.4 {
 import net.bijad79.milknchurn.Constants;
+import net.bijad79.milknchurn.registry.ModBlocks;
 import net.bijad79.milknchurn.registry.keys.ModTags;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -25,6 +26,8 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(BLUEBERRY, "Blueberry");
         addItem(STRAWBERRY, "Strawberry");
         addItem(BANANA, "Banana");
+
+        addBlock(ModBlocks.WOODEN_MILK_MIXER, "Wooden Milk Mixer");
 
         add("itemGroup." + Constants.MOD_ID + ".main", Constants.MOD_NAME);
         add(ModTags.Items.MILK_BOTTLES, "Milk Bottles");

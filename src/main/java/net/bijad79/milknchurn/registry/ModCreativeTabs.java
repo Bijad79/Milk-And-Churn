@@ -14,7 +14,7 @@ public class ModCreativeTabs {
     public static final Supplier<CreativeModeTab> MAIN_TAB = Services.REGISTRY.registerCreativeTab("main", builder -> builder
             .title(Component.translatable("itemGroup." + Constants.MOD_ID + ".main"))
             .icon(() -> BOTTLED_WHOLE_MILK.get().getDefaultInstance())
-            .displayItems((parameters, output) -> {
+            .displayItems((_, output) -> {
                 output.accept(BOTTLED_WHOLE_MILK.get());
                 output.accept(RICH_HIGHLAND_MILK.get());
                 output.accept(FRESH_GOAT_MILK.get());
@@ -25,6 +25,7 @@ public class ModCreativeTabs {
                 output.accept(BLUEBERRY.get());
                 output.accept(STRAWBERRY.get());
                 output.accept(BANANA.get());
+                output.accept(ModBlocks.WOODEN_MILK_MIXER.get());
             }));
 
     public static void init(){}

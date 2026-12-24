@@ -26,23 +26,16 @@ public class ModItems {
 
     private static Supplier<Item> registerDrink(ResourceKey<Item> id, int nutrition, float saturation) {
         return Services.REGISTRY.registerItem(id.identifier().getPath(), Item::new, () -> new Item.Properties()
-                .setId(id)
-                .stacksTo(16)
-                .usingConvertsTo(Items.GLASS_BOTTLE)
+                .setId(id).stacksTo(16).usingConvertsTo(Items.GLASS_BOTTLE)
                 .food(new FoodProperties.Builder()
-                        .nutrition(nutrition)
-                        .saturationModifier(saturation)
-                        .alwaysEdible()
-                        .build(), Consumables.DEFAULT_DRINK));
+                        .nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build(), Consumables.DEFAULT_DRINK));
     }
 
     private static Supplier<Item> registerFood(ResourceKey<Item> id, int nutrition, float saturation) {
         return Services.REGISTRY.registerItem(id.identifier().getPath(), Item::new, () -> new Item.Properties()
                 .setId(id)
                 .food(new FoodProperties.Builder()
-                        .nutrition(nutrition)
-                        .saturationModifier(saturation)
-                        .build()));
+                        .nutrition(nutrition).saturationModifier(saturation).build()));
     }
 
     public static void init() {}

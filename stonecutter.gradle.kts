@@ -10,6 +10,13 @@ stonecutter parameters {
     constants {
         match(loader, "fabric", "neoforge", "forge")
     }
+
+    replacements {
+        string(current.version >= "26.4") {
+            replace("import net.minecraft.world.level.block.SoundType;", "import net.minecraft.world.level.block.sounds.BlockSoundSets;")
+            replace("SoundType.", "BlockSoundSets.")
+        }
+    }
 }
 
 tasks.register("chiseledBuild") {

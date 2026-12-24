@@ -1,6 +1,7 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
 //? if neoforge && 26.4 {
+import net.bijad79.milknchurn.registry.ModBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -26,6 +27,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(BLUEBERRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(STRAWBERRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(BANANA.get(), ModelTemplates.FLAT_ITEM);
+
+        blockModels.createTrivialCube(ModBlocks.WOODEN_MILK_MIXER.get());
     }
 }
 //?}

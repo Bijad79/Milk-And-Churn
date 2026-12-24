@@ -4,6 +4,7 @@ import net.bijad79.milknchurn.Constants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 public class ModIds {
     public static final ResourceKey<Item> BOTTLED_WHOLE_MILK = createItem("bottled_whole_milk");
@@ -17,7 +18,19 @@ public class ModIds {
     public static final ResourceKey<Item> STRAWBERRY = createItem("strawberry");
     public static final ResourceKey<Item> BANANA = createItem("banana");
 
+    public static final BlockItem WOODEN_MILK_MIXER = createBlockItem("wooden_milk_mixer");
+
     private static ResourceKey<Item> createItem(String path) {
         return ResourceKey.create(Registries.ITEM, Constants.id(path));
+    }
+
+    private static ResourceKey<Block> createBlock(String path) {
+        return ResourceKey.create(Registries.BLOCK, Constants.id(path));
+    }
+
+    public record BlockItem(ResourceKey<Block> block, ResourceKey<Item> item){}
+
+    private static BlockItem createBlockItem(String path) {
+        return new BlockItem(createBlock(path), createItem(path));
     }
 }

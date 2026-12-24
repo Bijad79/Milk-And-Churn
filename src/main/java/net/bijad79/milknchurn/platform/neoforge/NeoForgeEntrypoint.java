@@ -18,7 +18,7 @@ public class NeoForgeEntrypoint {
         CommonClass.init();
         NeoForgeRegistryHelper.register(eventBus);
         //? if 26.4
-        eventBus.addListener(NeoForgeDatagen::gatherData);
+        NeoForgeDatagen.register(eventBus);
         NeoForge.EVENT_BUS.addListener(NeoForgeEntrypoint::onBottleMilk);
     }
 
