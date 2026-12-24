@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "milk_and_churn:item/chocolate_milk"
+  }
+}

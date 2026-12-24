@@ -1,0 +1,23 @@
+package net.bijad79.milknchurn.registry.keys;
+
+import net.bijad79.milknchurn.Constants;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+
+public class ModIds {
+    public static final ResourceKey<Item> BOTTLED_WHOLE_MILK = createItem("bottled_whole_milk");
+    public static final ResourceKey<Item> RICH_HIGHLAND_MILK = createItem("rich_highland_milk");
+    public static final ResourceKey<Item> FRESH_GOAT_MILK = createItem("fresh_goat_milk");
+    public static final ResourceKey<Item> CHOCOLATE_MILK = createItem("chocolate_milk");
+    public static final ResourceKey<Item> BLUEBERRY_MILK = createItem("blueberry_milk");
+    public static final ResourceKey<Item> STRAWBERRY_MILK = createItem("strawberry_milk");
+    public static final ResourceKey<Item> BANANA_MILK = createItem("banana_milk");
+    public static final ResourceKey<Item> BLUEBERRY = createItem("blueberry");
+    public static final ResourceKey<Item> STRAWBERRY = createItem("strawberry");
+    public static final ResourceKey<Item> BANANA = createItem("banana");
+
+    private static ResourceKey<Item> createItem(String path) {
+        return ResourceKey.create(Registries.ITEM, Constants.id(path));
+    }
+}
