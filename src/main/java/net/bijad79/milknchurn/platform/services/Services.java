@@ -20,7 +20,7 @@ public final class Services {
         //return new FabricPlatformHelper();
         //? elif neoforge
         return new NeoForgePlatformHelper();
-         //? elif forge
+        //? elif forge
         //return new ForgePlatformHelper();
     }
 
@@ -29,7 +29,7 @@ public final class Services {
         //return new FabricRegistryHelper();
         //? elif neoforge
         return new NeoForgeRegistryHelper();
-         //? elif forge
+        //? elif forge
         //return new ForgeRegistryHelper();
     }
 }

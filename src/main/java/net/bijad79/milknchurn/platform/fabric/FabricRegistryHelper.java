@@ -4,13 +4,17 @@ package net.bijad79.milknchurn.platform.fabric;
 /*import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.platform.services.IRegistryHelper;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
+import java.util.Arrays;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
@@ -27,6 +31,13 @@ public class FabricRegistryHelper implements IRegistryHelper {
     public <T extends Block> Supplier<T> registerBlock(String path, Function<BlockBehaviour.Properties, T> factory, Supplier<BlockBehaviour.Properties> propertiesSupplier) {
         T block = Registry.register(BuiltInRegistries.BLOCK, Constants.id(path), factory.apply(propertiesSupplier.get()));
         return () -> block;
+    }
+
+    @Override
+    public <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String path, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... validBlocks) {
+        Block[] blocks = Arrays.stream(validBlocks).map(Supplier::get).toArray(Block[]::new);
+        BlockEntityType<T> blockEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Constants.id(path), FabricBlockEntityTypeBuilder.create(factory::create, blocks).build());
+        return () -> blockEntity;
     }
 
     @Override
