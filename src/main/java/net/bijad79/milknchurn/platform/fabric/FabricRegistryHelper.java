@@ -7,8 +7,12 @@ import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -44,6 +48,25 @@ public class FabricRegistryHelper implements IRegistryHelper {
     public Supplier<CreativeModeTab> registerCreativeTab(String path, UnaryOperator<CreativeModeTab.Builder> builderOperator) {
         CreativeModeTab tab = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Constants.id(path), builderOperator.apply(FabricCreativeModeTab.builder()).build());
         return () -> tab;
+    }
+    
+    @Override
+    public <T extends Recipe<?>> Supplier<RecipeType<T>> registerRecipeType(String path) {
+        Identifier recipeId = Constants.id(path);
+        RecipeType<T> recipeType = Registry.register(BuiltInRegistries.RECIPE_TYPE, recipeId,
+                new RecipeType<T>() {
+                    @Override
+                    public String toString() {
+                        return recipeId.toString();
+                    }
+                });
+        return () -> recipeType;
+    }
+    
+    @Override
+    public <T extends RecipeSerializer<?>> Supplier<T> registerRecipeSerializer(String path, Supplier<T> serializerSupplier) {
+        T serializer = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Constants.id(path), serializerSupplier.get());
+        return () -> serializer;
     }
 }
 *///?}

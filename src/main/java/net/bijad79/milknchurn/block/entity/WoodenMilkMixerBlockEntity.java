@@ -1,5 +1,8 @@
 package net.bijad79.milknchurn.block.entity;
 
+import net.bijad79.milknchurn.platform.services.Services;
+import net.bijad79.milknchurn.recipe.MilkMixingRecipe;
+import net.bijad79.milknchurn.recipe.MilkMixingRecipeInput;
 import net.bijad79.milknchurn.registry.ModBlockEntities;
 import net.bijad79.milknchurn.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -19,6 +22,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ListBackedContainer;
@@ -26,6 +30,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
+import java.util.Optional;
 
 public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBackedContainer {
     private static final int MAX_BATCH = 4;
@@ -141,10 +148,18 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
     }
     
     public int resolveTargetSlot(ItemStack stack) {
-        if (stack.is(ModItems.BOTTLED_WHOLE_MILK.get())) {
-            return MILK_SLOT;
-        } else if (stack.is(ModItems.BLUEBERRY.get())) {
-            return FLAVOR_SLOT;
+        if (level == null || stack.isEmpty()) return -1;
+        
+        ItemStack milk = items.get(MILK_SLOT);
+        ItemStack flavor = items.get(FLAVOR_SLOT);
+        
+        for (RecipeHolder<MilkMixingRecipe> holder : getRecipes()) {
+            MilkMixingRecipe recipe = holder.value();
+            boolean compatibleAsMilk = recipe.milk().test(stack) && (flavor.isEmpty() || recipe.flavor().test(flavor));
+            if (compatibleAsMilk) return MILK_SLOT;
+            
+            boolean compatibleAsFlavor = recipe.flavor().test(stack) && (milk.isEmpty() || recipe.milk().test(milk));
+            if (compatibleAsFlavor) return FLAVOR_SLOT;
         }
         
         return -1;
@@ -188,6 +203,13 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
         ItemStack milkItem = items.get(MILK_SLOT);
         ItemStack flavorItem = items.get(FLAVOR_SLOT);
         
+        Optional<RecipeHolder<MilkMixingRecipe>> match = findMatchingRecipe(milkItem, flavorItem);
+        if (match.isEmpty()) {
+            cranks = 0;
+            sync();
+            return false;
+        }
+        
         cranks++;
         
         if (cranks < MAX_CRANKS) {
@@ -198,7 +220,11 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
             return true;
         }
         
-        int batchSize = Math.min(milkItem.count(), flavorItem.count());
+        int batchSize = Math.min(milkItem.getCount(), flavorItem.getCount());
+        MilkMixingRecipeInput input = new MilkMixingRecipeInput(milkItem, flavorItem);
+        ItemStack result = match.get().value().assemble(input);
+        result.setCount(result.getCount() * batchSize);
+        
         milkItem.shrink(batchSize);
         flavorItem.shrink(batchSize);
         
@@ -210,7 +236,7 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
         }
         
         cranks = 0;
-        player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.BLUEBERRY_MILK.get(), batchSize), Prediction.SERVER_ONLY);
+        player.getInventory().placeItemBackInInventory(result, Prediction.SERVER_ONLY);
         sync();
         if (level != null) {
             level.playSound(null, worldPosition, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.6f, 1.0f);
@@ -219,9 +245,22 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
     }
     
     public boolean canCrank() {
-        ItemStack milkItem = items.get(MILK_SLOT);
-        ItemStack flavorItem = items.get(FLAVOR_SLOT);
-        
-        return !milkItem.isEmpty() && !flavorItem.isEmpty();
+        return findMatchingRecipe(items.get(MILK_SLOT), items.get(FLAVOR_SLOT)).isPresent();
+    }
+    
+    private List<RecipeHolder<MilkMixingRecipe>> getRecipes() {
+        if (level == null) return List.of();
+        return Services.PLATFORM.getMilkMixingRecipes(level);
+    }
+    
+    private Optional<RecipeHolder<MilkMixingRecipe>> findMatchingRecipe(ItemStack milk, ItemStack flavor) {
+        if (level == null || milk.isEmpty() || flavor.isEmpty()) return Optional.empty();
+        MilkMixingRecipeInput input = new MilkMixingRecipeInput(milk, flavor);
+        for (RecipeHolder<MilkMixingRecipe> holder : getRecipes()) {
+            if (holder.value().matches(input, level)) {
+                return Optional.of(holder);
+            }
+        }
+        return Optional.empty();
     }
 }

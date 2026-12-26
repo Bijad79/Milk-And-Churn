@@ -2,6 +2,9 @@ package net.bijad79.milknchurn.platform.services;
 
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -19,4 +22,8 @@ public interface IRegistryHelper {
     <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String path, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... validBlocks);
 
     Supplier<CreativeModeTab> registerCreativeTab(String path, UnaryOperator<CreativeModeTab.Builder> builderOperator);
+    
+    <T extends Recipe<?>> Supplier<RecipeType<T>> registerRecipeType(String path);
+    
+    <T extends RecipeSerializer<?>> Supplier<T> registerRecipeSerializer(String path, Supplier<T> serializerSupplier);
 }

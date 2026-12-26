@@ -1,4 +1,4 @@
-package net.bijad79.milknchurn.platform.neoforge.datagen;
+package net.bijad79.milknchurn.platform.neoforge.datagen.tag;
 
 //? if neoforge && 26.4 {
 import net.bijad79.milknchurn.registry.keys.ModIds;

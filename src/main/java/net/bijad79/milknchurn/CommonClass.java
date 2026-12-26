@@ -1,9 +1,6 @@
 package net.bijad79.milknchurn;
 
-import net.bijad79.milknchurn.registry.ModBlockEntities;
-import net.bijad79.milknchurn.registry.ModBlocks;
-import net.bijad79.milknchurn.registry.ModCreativeTabs;
-import net.bijad79.milknchurn.registry.ModItems;
+import net.bijad79.milknchurn.registry.*;
 
 public class CommonClass {
     public static void init() {
@@ -11,5 +8,6 @@ public class CommonClass {
         ModBlockEntities.init();
         ModItems.init();
         ModCreativeTabs.init();
+        ModRecipes.init();
     }
 }

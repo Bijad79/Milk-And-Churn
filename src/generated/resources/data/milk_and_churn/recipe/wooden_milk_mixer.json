@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "S S",
+    "PIP",
+    "PPP"
+  ],
+  "result": {
+    "id": "milk_and_churn:wooden_milk_mixer"
+  }
+}

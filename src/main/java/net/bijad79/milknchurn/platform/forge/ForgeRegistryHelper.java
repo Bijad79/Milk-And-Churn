@@ -6,6 +6,9 @@ import net.bijad79.milknchurn.platform.services.IRegistryHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -28,12 +31,18 @@ public class ForgeRegistryHelper implements IRegistryHelper {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPE = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Constants.MOD_ID);
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
-
+    
+    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, Constants.MOD_ID);
+    
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, Constants.MOD_ID);
+    
     public static void register(BusGroup modBusGroup) {
         ITEMS.register(modBusGroup);
         BLOCKS.register(modBusGroup);
         BLOCK_ENTITY_TYPE.register(modBusGroup);
         CREATIVE_MODE_TABS.register(modBusGroup);
+        RECIPE_TYPES.register(modBusGroup);
+        RECIPE_SERIALIZERS.register(modBusGroup);
     }
 
     @Override
@@ -58,6 +67,15 @@ public class ForgeRegistryHelper implements IRegistryHelper {
     public Supplier<CreativeModeTab> registerCreativeTab(String path, UnaryOperator<CreativeModeTab.Builder> builderOperator) {
         return CREATIVE_MODE_TABS.register(path, () -> builderOperator.apply(CreativeModeTab.builder()).build());
     }
-
+    
+    @Override
+    public <T extends Recipe<?>> Supplier<RecipeType<T>> registerRecipeType(String path) {
+        return RECIPE_TYPES.register(path, () -> RecipeType.simple(Constants.id(path)));
+    }
+    
+    @Override
+    public <T extends RecipeSerializer<?>> Supplier<T> registerRecipeSerializer(String path, Supplier<T> serializerSupplier) {
+        return RECIPE_SERIALIZERS.register(path, serializerSupplier);
+    }
 }
 *///?}

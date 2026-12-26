@@ -6,10 +6,12 @@ import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.event.BottleMilkingHandler;
 //? if 26.4
 import net.bijad79.milknchurn.platform.neoforge.datagen.NeoForgeDatagen;
+import net.bijad79.milknchurn.registry.ModRecipes;
 import net.minecraft.world.InteractionResult;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @Mod(Constants.MOD_ID)
@@ -20,6 +22,7 @@ public class NeoForgeEntrypoint {
         //? if 26.4
         NeoForgeDatagen.register(eventBus);
         NeoForge.EVENT_BUS.addListener(NeoForgeEntrypoint::onBottleMilk);
+        NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> event.sendRecipes(ModRecipes.MILK_MIXING_TYPE.get()));
     }
 
     private static void onBottleMilk(PlayerInteractEvent.EntityInteract event) {
