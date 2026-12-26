@@ -1,6 +1,7 @@
 package net.bijad79.milknchurn.block;
 
 import net.bijad79.milknchurn.block.entity.WoodenMilkMixerBlockEntity;
+import net.bijad79.milknchurn.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -14,6 +15,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
@@ -58,6 +61,14 @@ public class WoodenMilkMixerBlock extends HorizontalDirectionalBlock implements 
     protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int b0, int b1) {
         super.triggerEvent(state, level, pos, b0, b1);
         return level.getBlockEntity(pos) instanceof WoodenMilkMixerBlockEntity mixer && mixer.triggerEvent(b0, b1);
+    }
+    
+    @Override
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide() && type == ModBlockEntities.WOODEN_MILK_MIXER.get()) {
+            return (_, _, _, be) -> ((WoodenMilkMixerBlockEntity) be).tickCrank();
+        }
+        return null;
     }
     
     @Override

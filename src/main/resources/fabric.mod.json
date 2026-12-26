@@ -8,7 +8,8 @@
   "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
-    "main": ["${mod_group}.platform.fabric.FabricEntrypoint"]
+    "main": ["${mod_group}.platform.fabric.FabricEntrypoint"],
+    "client": ["${mod_group}.platform.fabric.FabricClientEvents"]
   },
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",

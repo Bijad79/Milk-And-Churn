@@ -2,6 +2,7 @@ package net.bijad79.milknchurn.recipe;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.bijad79.milknchurn.block.entity.WoodenMilkMixerBlockEntity;
 import net.bijad79.milknchurn.registry.ModRecipes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -14,13 +15,11 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
 public record MilkMixingRecipe(Ingredient milk, Ingredient flavor, ItemStackTemplate output, int liquidColor) implements Recipe<MilkMixingRecipeInput> {
-    public static final int DEFAULT_LIQUID_COLOR = 0xFFF2E6D8;
-    
     public static final MapCodec<MilkMixingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Ingredient.CODEC.fieldOf("milk").forGetter(MilkMixingRecipe::milk),
             Ingredient.CODEC.fieldOf("flavor").forGetter(MilkMixingRecipe::flavor),
             ItemStackTemplate.CODEC.fieldOf("output").forGetter(MilkMixingRecipe::output),
-            ExtraCodecs.STRING_RGB_COLOR.optionalFieldOf("liquid_color", DEFAULT_LIQUID_COLOR).forGetter(MilkMixingRecipe::liquidColor)).apply(instance, MilkMixingRecipe::new)
+            ExtraCodecs.STRING_RGB_COLOR.optionalFieldOf("liquid_color", WoodenMilkMixerBlockEntity.BASE_MILK_COLOR).forGetter(MilkMixingRecipe::liquidColor)).apply(instance, MilkMixingRecipe::new)
     );
     
     public static final StreamCodec<RegistryFriendlyByteBuf, MilkMixingRecipe> STREAM_CODEC = StreamCodec.composite(
@@ -36,7 +35,7 @@ public record MilkMixingRecipe(Ingredient milk, Ingredient flavor, ItemStackTemp
     }
     
     public MilkMixingRecipe(Ingredient milk, Ingredient flavor, ItemStackTemplate output) {
-        this(milk, flavor, output, DEFAULT_LIQUID_COLOR);
+        this(milk, flavor, output, WoodenMilkMixerBlockEntity.BASE_MILK_COLOR);
     }
     
     @Override

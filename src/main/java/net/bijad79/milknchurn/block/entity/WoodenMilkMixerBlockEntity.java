@@ -4,7 +4,6 @@ import net.bijad79.milknchurn.platform.services.Services;
 import net.bijad79.milknchurn.recipe.MilkMixingRecipe;
 import net.bijad79.milknchurn.recipe.MilkMixingRecipeInput;
 import net.bijad79.milknchurn.registry.ModBlockEntities;
-import net.bijad79.milknchurn.registry.ModItems;
 import net.minecraft.core.BlockPos;
 //? if <= 26.3
 //import net.minecraft.core.HolderLookup;
@@ -17,6 +16,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBackedContainer {
+    public static final int BASE_MILK_COLOR = 0xFFF2E6D8;
     private static final int MAX_BATCH = 4;
     private static final int MAX_CRANKS = 4;
     private static final int MILK_SLOT = 0;
@@ -45,6 +46,11 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
     private final NonNullList<ItemStack> items = NonNullList.withSize(2, ItemStack.EMPTY);
     private int cranks = 0;
     
+    private float prevAngle;
+    private float angle;
+    private float targetAngle;
+    private boolean angleInitialized = false;
+    
     public WoodenMilkMixerBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(ModBlockEntities.WOODEN_MILK_MIXER.get(), blockPos, blockState);
     }
@@ -52,7 +58,7 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, items);
+        ContainerHelper.saveAllItems(output, items, true);
         output.putInt("cranks", cranks);
     }
     
@@ -62,6 +68,14 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
         items.clear();
         ContainerHelper.loadAllItems(input, items);
         cranks = Math.clamp(input.getIntOr("cranks", 0), 0, MAX_CRANKS);
+        
+        if (!angleInitialized) {
+            float restAngle = (cranks * (360f / MAX_CRANKS)) % 360f;
+            angle = restAngle;
+            prevAngle = restAngle;
+            targetAngle = restAngle;
+            angleInitialized = true;
+        }
     }
     
     @Override
@@ -85,16 +99,20 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
     }
     
     @Override
-    public boolean triggerEvent(int b0, int b1) {
-        if (b0 == CRANK_EVENT_ID) {
+    public boolean triggerEvent(int id, int param) {
+        if (id == CRANK_EVENT_ID) {
+            if (level != null && level.isClientSide()) startCrankSpin();
             return true;
         }
-        
-        if (b0 == RESET_CRANK_EVENT_ID) {
+        if (id == RESET_CRANK_EVENT_ID) {
+            if (level != null && level.isClientSide()) {
+                angle = 0f;
+                prevAngle = 0f;
+                targetAngle = 0f;
+            }
             return true;
         }
-        
-        return super.triggerEvent(b0, b1);
+        return super.triggerEvent(id, param);
     }
     
     @Override
@@ -173,9 +191,12 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
         
         items.set(slot, ItemStack.EMPTY);
         
+        boolean hadCranks = cranks > 0;
         cranks = 0;
         sync();
+        
         if (level != null) {
+            if (hadCranks) level.blockEvent(worldPosition, getBlockState().getBlock(), RESET_CRANK_EVENT_ID, 0);
             level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 0.85f);
         }
         
@@ -211,11 +232,12 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
         }
         
         cranks++;
+        if (level != null) level.blockEvent(this.worldPosition, getBlockState().getBlock(), CRANK_EVENT_ID, 0);
         
         if (cranks < MAX_CRANKS) {
             sync();
             if (level != null) {
-                level.playSound(null, worldPosition, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.6f, 1.0f);
+                level.playSound(null, worldPosition, SoundEvents.BOAT_PADDLE_WATER, SoundSource.BLOCKS, 1.8f, 0.9f + cranks * 0.1f);
             }
             return true;
         }
@@ -223,7 +245,7 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
         int batchSize = Math.min(milkItem.getCount(), flavorItem.getCount());
         MilkMixingRecipeInput input = new MilkMixingRecipeInput(milkItem, flavorItem);
         ItemStack result = match.get().value().assemble(input);
-        result.setCount(result.getCount() * batchSize);
+        int totalCount = result.getCount() * batchSize;
         
         milkItem.shrink(batchSize);
         flavorItem.shrink(batchSize);
@@ -236,10 +258,15 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
         }
         
         cranks = 0;
-        player.getInventory().placeItemBackInInventory(result, Prediction.SERVER_ONLY);
+        int maxStackSize = result.getMaxStackSize();
+        while (totalCount > 0) {
+            int count = Math.min(totalCount, maxStackSize);
+            player.getInventory().placeItemBackInInventory(result.copyWithCount(count), Prediction.SERVER_ONLY);
+            totalCount -= count;
+        }
         sync();
         if (level != null) {
-            level.playSound(null, worldPosition, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.6f, 1.0f);
+            level.playSound(null, worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6f, 1.0f);
         }
         return true;
     }
@@ -262,5 +289,50 @@ public class WoodenMilkMixerBlockEntity extends BlockEntity implements ListBacke
             }
         }
         return Optional.empty();
+    }
+    
+    public float getFillLevel() {
+        int milkAmount = items.get(MILK_SLOT).getCount();
+        return Math.min(1.0f, (float) milkAmount / MAX_BATCH);
+    }
+    
+    public int getLiquidColor() {
+        int target = findMatchingRecipe(items.get(MILK_SLOT), items.get(FLAVOR_SLOT))
+                .map(holder -> holder.value().liquidColor())
+                .orElse(BASE_MILK_COLOR);
+        
+        float t = Math.clamp((float) cranks / MAX_CRANKS, 0f, 1f);
+        int r = (int) Mth.lerp(t, (BASE_MILK_COLOR >> 16) & 0xFF, (target >> 16) & 0xFF);
+        int g = (int) Mth.lerp(t, (BASE_MILK_COLOR >> 8) & 0xFF, (target >> 8) & 0xFF);
+        int b = (int) Mth.lerp(t, BASE_MILK_COLOR & 0xFF, target & 0xFF);
+        return (r << 16) | (g << 8) | b;
+    }
+    
+    public void tickCrank() {
+        prevAngle = angle;
+        float diff = targetAngle - angle;
+        if (diff > 0.1f) {
+            angle += diff * 0.15f;
+        } else if (diff != 0f) {
+            angle = targetAngle;
+        }
+        if (angle >= 360f && targetAngle >= 360f) {
+            angle -= 360f;
+            prevAngle -= 360f;
+            targetAngle -= 360f;
+        }
+    }
+    
+    public void startCrankSpin() {
+        targetAngle += 90f;
+        angleInitialized = true;
+    }
+    
+    public float getAngle() {
+        return angle;
+    }
+    
+    public float getPrevAngle() {
+        return prevAngle;
     }
 }

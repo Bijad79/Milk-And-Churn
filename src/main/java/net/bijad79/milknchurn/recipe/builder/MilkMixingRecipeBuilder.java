@@ -1,5 +1,6 @@
 package net.bijad79.milknchurn.recipe.builder;
 
+import net.bijad79.milknchurn.block.entity.WoodenMilkMixerBlockEntity;
 import net.bijad79.milknchurn.recipe.MilkMixingRecipe;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.data.recipes.RecipeBuilder;
@@ -20,7 +21,7 @@ public class MilkMixingRecipeBuilder implements RecipeBuilder {
     private final Ingredient milk;
     private final Ingredient flavor;
     private final RecipeUnlockAdvancementBuilder advancementBuilder = new RecipeUnlockAdvancementBuilder();
-    private int liquidColor = MilkMixingRecipe.DEFAULT_LIQUID_COLOR;
+    private int liquidColor = WoodenMilkMixerBlockEntity.BASE_MILK_COLOR;
     
     private MilkMixingRecipeBuilder(RecipeCategory category, Ingredient milk, Ingredient flavor, ItemStackTemplate result) {
         this.category = category;
