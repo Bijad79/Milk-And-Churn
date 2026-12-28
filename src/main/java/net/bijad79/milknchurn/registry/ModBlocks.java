@@ -20,9 +20,9 @@ public class ModBlocks {
     public static final Supplier<Block> WOODEN_MILK_MIXER = registerBlock(ModIds.WOODEN_MILK_MIXER, WoodenMilkMixerBlock::new, () -> BlockBehaviour.Properties.of()
             .strength(2.5F).sound(BlockSoundSets.WOOD).ignitedByLava().noOcclusion());
     
-    public static final Supplier<Block> BLUEBERRY_BUSH = registerBlockOnly(ModIds.BLUEBERRY_BUSH, properties -> new BerryBushBlock(properties, ModItems.BLUEBERRY, BerryBushBlock.BLUEBERRY_SHAPES),
+    public static final Supplier<Block> BLUEBERRY_BUSH = registerBlockOnly(ModIds.BLUEBERRY_BUSH, properties -> new BerryBushBlock(properties, () -> ModItems.BLUEBERRY.get(), BerryBushBlock.BLUEBERRY_SHAPES),
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
-    public static final Supplier<Block> STRAWBERRY_PLANT = registerBlockOnly(ModIds.STRAWBERRY_PLANT, properties -> new BerryBushBlock(properties, ModItems.STRAWBERRY, BerryBushBlock.STRAWBERRY_SHAPES),
+    public static final Supplier<Block> STRAWBERRY_PLANT = registerBlockOnly(ModIds.STRAWBERRY_PLANT, properties -> new BerryBushBlock(properties, () -> ModItems.STRAWBERRY.get(), BerryBushBlock.STRAWBERRY_SHAPES),
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
     public static final Supplier<Block> BANANA_BUNCH = registerBlockOnly(ModIds.BANANA_BUNCH, BananaBunchBlock::new,
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).strength(0.4f, 3.0f));

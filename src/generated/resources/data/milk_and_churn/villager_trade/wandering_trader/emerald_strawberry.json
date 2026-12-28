@@ -1,0 +1,11 @@
+{
+  "gives": {
+    "count": 2,
+    "id": "milk_and_churn:strawberry"
+  },
+  "max_uses": 6,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 0
+}
