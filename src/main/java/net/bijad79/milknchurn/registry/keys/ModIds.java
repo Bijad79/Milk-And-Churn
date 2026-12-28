@@ -4,8 +4,6 @@ import net.bijad79.milknchurn.Constants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 
 public class ModIds {
@@ -21,6 +19,10 @@ public class ModIds {
     public static final ResourceKey<Item> BANANA = createItem("banana");
 
     public static final BlockItem WOODEN_MILK_MIXER = createBlockItem("wooden_milk_mixer");
+    
+    public static final ResourceKey<Block> BLUEBERRY_BUSH = createBlock("blueberry_bush");
+    public static final ResourceKey<Block> STRAWBERRY_PLANT = createBlock("strawberry_plant");
+    public static final ResourceKey<Block> BANANA_BUNCH = createBlock("banana_bunch");
 
     private static ResourceKey<Item> createItem(String path) {
         return ResourceKey.create(Registries.ITEM, Constants.id(path));

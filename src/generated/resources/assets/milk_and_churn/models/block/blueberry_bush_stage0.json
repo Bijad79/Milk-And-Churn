@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "milk_and_churn:block/blueberry_bush_stage0"
+  }
+}

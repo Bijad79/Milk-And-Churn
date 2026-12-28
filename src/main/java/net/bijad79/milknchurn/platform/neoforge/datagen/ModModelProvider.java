@@ -1,15 +1,25 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
 //? if neoforge && 26.4 {
+import net.bijad79.milknchurn.block.plant.BananaBunchBlock;
+import net.bijad79.milknchurn.block.plant.BerryBushBlock;
 import net.bijad79.milknchurn.registry.ModBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.block.Block;
 
+import java.util.function.Function;
+
+import static net.bijad79.milknchurn.registry.ModBlocks.*;
 import static net.bijad79.milknchurn.registry.ModItems.*;
 import static net.minecraft.client.data.models.BlockModelGenerators.ROTATION_HORIZONTAL_FACING;
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
@@ -34,6 +44,25 @@ public class ModModelProvider extends ModelProvider {
 
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.WOODEN_MILK_MIXER.get(),
                 plainVariant(ModelLocationUtils.getModelLocation(ModBlocks.WOODEN_MILK_MIXER.get()))).with(ROTATION_HORIZONTAL_FACING));
+        
+        registerBerryBush(blockModels, BLUEBERRY_BUSH.get(), ModelTemplates.CROSS, TextureMapping::cross);
+        registerBerryBush(blockModels, STRAWBERRY_PLANT.get(), ModelTemplates.CROSS, TextureMapping::cross);
+        registerBananaBunch(blockModels, BANANA_BUNCH.get());
+    }
+    
+    private static void registerBerryBush(BlockModelGenerators blockModels, Block bush, ModelTemplate modelTemplate, Function<Material, TextureMapping> textureMapping) {
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(bush)
+                        .with(PropertyDispatch.initial(BerryBushBlock.AGE)
+                                .generate(age -> BlockModelGenerators.plainVariant(
+                                        blockModels.createSuffixedVariant(bush, "_stage" + age, modelTemplate, textureMapping)))));
+    }
+    
+    private static void registerBananaBunch(BlockModelGenerators blockModels, Block bunch) {
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(bunch)
+                        .with(PropertyDispatch.initial(BananaBunchBlock.AGE).generate(age -> BlockModelGenerators.plainVariant(
+                                ModelLocationUtils.getModelLocation(bunch, "_stage" + age)))).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
     }
 }
 //?}
