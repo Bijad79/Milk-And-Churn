@@ -1,7 +1,8 @@
 package net.bijad79.milknchurn.platform.forge;
 
 //? if forge {
-/*import net.bijad79.milknchurn.Constants;
+/*import com.mojang.serialization.MapCodec;
+import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.platform.services.IRegistryHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 
@@ -36,6 +38,8 @@ public class ForgeRegistryHelper implements IRegistryHelper {
     
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, Constants.MOD_ID);
     
+    public static final DeferredRegister<MapCodec<? extends Feature>> FEATURE_TYPES = DeferredRegister.create(Registries.FEATURE_TYPE, Constants.MOD_ID);
+    
     public static void register(BusGroup modBusGroup) {
         ITEMS.register(modBusGroup);
         BLOCKS.register(modBusGroup);
@@ -43,6 +47,7 @@ public class ForgeRegistryHelper implements IRegistryHelper {
         CREATIVE_MODE_TABS.register(modBusGroup);
         RECIPE_TYPES.register(modBusGroup);
         RECIPE_SERIALIZERS.register(modBusGroup);
+        FEATURE_TYPES.register(modBusGroup);
     }
 
     @Override
@@ -76,6 +81,11 @@ public class ForgeRegistryHelper implements IRegistryHelper {
     @Override
     public <T extends RecipeSerializer<?>> Supplier<T> registerRecipeSerializer(String path, Supplier<T> serializerSupplier) {
         return RECIPE_SERIALIZERS.register(path, serializerSupplier);
+    }
+    
+    @Override
+    public <T extends Feature> Supplier<MapCodec<T>> registerFeatureType(String path, MapCodec<T> codec) {
+        return FEATURE_TYPES.register(path, () -> codec);
     }
 }
 *///?}

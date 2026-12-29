@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#milk_and_churn:has_blueberry_bush",
+  "features": "milk_and_churn:blueberry_bush_placed",
+  "step": "vegetal_decoration"
+}

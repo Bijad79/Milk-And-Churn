@@ -35,32 +35,17 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         
         createBerryBushDrop(BLUEBERRY_BUSH.get(), BLUEBERRY.get());
         createBerryBushDrop(STRAWBERRY_PLANT.get(), STRAWBERRY.get());
-        add(BANANA_BUNCH.get(),
-                block -> LootTable.lootTable()
-                        .withPool(
-                                LootPool.lootPool()
-                                        .setRolls(ContextIntProviders.exactly(1))
-                                        .when(
-                                                MatchBlock.blockMatches(
-                                                        this.blocks,
-                                                        block,
-                                                        StatePropertiesPredicate.Builder.properties()
-                                                                .hasProperty(BananaBunchBlock.AGE, 2)
-                                                )
-                                        )
-                                        .add(
-                                                this.applyExplosionDecay(
-                                                        block,
-                                                        LootItem.lootTableItem(BANANA.get())
-                                                                .apply(
-                                                                        SetItemCountFunction.setCount(
-                                                                                ContextIntProviders.between(2, 4)
-                                                                        )
-                                                                )
-                                                )
-                                        )
-                        )
-        );
+        
+        add(BANANA_BUNCH.get(), block -> LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .when(MatchBlock.blockMatches(blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(BananaBunchBlock.AGE, 2)))
+                        .add(applyExplosionDecay(block, LootItem.lootTableItem(BANANA.get())
+                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 6)))
+                                .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))))
+                
+                .withPool(LootPool.lootPool()
+                        .when(MatchBlock.blockMatches(blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(BananaBunchBlock.AGE, 2)).invert())
+                        .add(applyExplosionDecay(block, LootItem.lootTableItem(BANANA.get())))));
     }
 
     @Override
@@ -69,34 +54,18 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     }
     
     private void createBerryBushDrop(Block bush, Item berry) {
-        add(bush,
-                block -> this.applyExplosionDecay(
-                        block,
-                        LootTable.lootTable()
-                                .withPool(
-                                        LootPool.lootPool()
-                                                .when(
-                                                        MatchBlock.blockMatches(
-                                                                this.blocks, bush, StatePropertiesPredicate.Builder.properties().hasProperty(BerryBushBlock.AGE, 3)
-                                                        )
-                                                )
-                                                .add(LootItem.lootTableItem(berry))
-                                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3)))
-                                                .apply(ApplyBonusCount.addUniformBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))
-                                )
-                                .withPool(
-                                        LootPool.lootPool()
-                                                .when(
-                                                        MatchBlock.blockMatches(
-                                                                this.blocks, bush, StatePropertiesPredicate.Builder.properties().hasProperty(BerryBushBlock.AGE, 2)
-                                                        )
-                                                )
-                                                .add(LootItem.lootTableItem(berry))
-                                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
-                                                .apply(ApplyBonusCount.addUniformBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))
-                                )
-                )
-        );
+        add(bush, block -> applyExplosionDecay(block, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .when(MatchBlock.blockMatches(blocks, bush, StatePropertiesPredicate.Builder.properties().hasProperty(BerryBushBlock.AGE, 3)))
+                        .add(LootItem.lootTableItem(berry))
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))
+                        
+                .withPool(LootPool.lootPool()
+                        .when(MatchBlock.blockMatches(blocks, bush, StatePropertiesPredicate.Builder.properties().hasProperty(BerryBushBlock.AGE, 2)))
+                        .add(LootItem.lootTableItem(berry))
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))));
     }
 }
 //?}

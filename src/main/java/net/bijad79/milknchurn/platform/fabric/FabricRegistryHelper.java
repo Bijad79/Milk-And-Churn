@@ -1,7 +1,8 @@
 package net.bijad79.milknchurn.platform.fabric;
 
 //? if fabric {
-/*import net.bijad79.milknchurn.Constants;
+/*import com.mojang.serialization.MapCodec;
+import net.bijad79.milknchurn.Constants;
 import net.bijad79.milknchurn.platform.services.IRegistryHelper;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 import java.util.Arrays;
 import java.util.function.Function;
@@ -67,6 +69,12 @@ public class FabricRegistryHelper implements IRegistryHelper {
     public <T extends RecipeSerializer<?>> Supplier<T> registerRecipeSerializer(String path, Supplier<T> serializerSupplier) {
         T serializer = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Constants.id(path), serializerSupplier.get());
         return () -> serializer;
+    }
+    
+    @Override
+    public <T extends Feature> Supplier<MapCodec<T>> registerFeatureType(String path, MapCodec<T> codec) {
+       MapCodec<T> feature = Registry.register(BuiltInRegistries.FEATURE_TYPE, Constants.id(path), codec);
+       return () -> feature;
     }
 }
 *///?}

@@ -66,7 +66,7 @@ public class BananaBunchBlock extends CocoaBlock {
         if (state.getValue(AGE) < MAX_AGE) return InteractionResult.PASS;
         
         if (!level.isClientSide()) {
-            int count = 2 + level.getRandom().nextInt(3);
+            int count = 4 + level.getRandom().nextInt(3);
             player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.BANANA.get(), count), Prediction.SERVER_ONLY);
             
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0f, 0.8f);

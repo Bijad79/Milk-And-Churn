@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#milk_and_churn:has_strawberry_plant",
+  "features": "milk_and_churn:strawberry_plant_placed",
+  "step": "vegetal_decoration"
+}

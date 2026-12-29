@@ -1,5 +1,6 @@
 package net.bijad79.milknchurn.platform.services;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -26,4 +28,6 @@ public interface IRegistryHelper {
     <T extends Recipe<?>> Supplier<RecipeType<T>> registerRecipeType(String path);
     
     <T extends RecipeSerializer<?>> Supplier<T> registerRecipeSerializer(String path, Supplier<T> serializerSupplier);
+    
+    <T extends Feature> Supplier<MapCodec<T>> registerFeatureType(String path, MapCodec<T> codec);
 }
