@@ -22,3 +22,6 @@ type = "required"
 versionRange = "${minecraft_compat}"
 ordering = "NONE"
 side = "BOTH"
+
+[[mixins]]
+config = "milk_and_churn.mixins.json"

@@ -16,5 +16,6 @@
     "fabric-api": "*",
     "minecraft": "${minecraft_compat}",
     "java": ">=${java_version}"
-  }
+  },
+  "mixins": ["milk_and_churn.mixins.json"]
 }

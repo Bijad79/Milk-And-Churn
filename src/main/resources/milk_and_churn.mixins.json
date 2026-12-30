@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.bijad79.milknchurn.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "WaterCauldronEvaporationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

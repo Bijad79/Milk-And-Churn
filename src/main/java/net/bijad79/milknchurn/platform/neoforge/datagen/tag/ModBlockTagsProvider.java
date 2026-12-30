@@ -5,6 +5,8 @@ import net.bijad79.milknchurn.registry.keys.ModIds;
 import net.bijad79.milknchurn.registry.keys.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.references.BlockIds;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
@@ -17,9 +19,17 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        tag(ModTags.Blocks.BANANA_LOGS).addTag(BlockTags.JUNGLE_LOGS);
+        
+        tag(ModTags.Blocks.CAULDRON_HEAT_SOURCES)
+                .add(BlockIds.FIRE)
+                .add(BlockIds.SOUL_FIRE)
+                .add(BlockIds.LAVA)
+                .add(BlockItemIds.MAGMA_BLOCK.block())
+                .addTag(BlockTags.CAMPFIRES);
+        
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModIds.WOODEN_MILK_MIXER.block());
         
-        tag(ModTags.Blocks.BANANA_LOGS).addTag(BlockTags.JUNGLE_LOGS);
         tag(BlockTags.BEE_GROWABLES)
                 .add(ModIds.BLUEBERRY_BUSH)
                 .add(ModIds.STRAWBERRY_PLANT);

@@ -15,6 +15,7 @@ public class ModTags {
         public static final TagKey<Item> BLUEBERRIES = commonItemTag("fruits/blueberry");
         public static final TagKey<Item> STRAWBERRIES = commonItemTag("fruits/strawberry");
         public static final TagKey<Item> BANANAS = commonItemTag("fruits/banana");
+        public static final TagKey<Item> SALTS = commonItemTag("salts");
 
         private static TagKey<Item> modItemTag(String path) {
             return TagKey.create(Registries.ITEM, Constants.id(path));
@@ -27,6 +28,7 @@ public class ModTags {
     
     public static class Blocks {
         public static final TagKey<Block> BANANA_LOGS = modBlockTag("banana_logs");
+        public static final TagKey<Block> CAULDRON_HEAT_SOURCES = modBlockTag("cauldron_heat_sources");
         
         private static TagKey<Block> modBlockTag(String path) {
             return TagKey.create(Registries.BLOCK, Constants.id(path));

@@ -35,6 +35,7 @@ minecraft {
             if (sc.current.parsed >= "1.21.6") {
                 systemProperty("eventbus.api.strictRuntimeChecks", "true")
             }
+            args("--mixin.config=${sc.properties["mod.id"]}.mixins.json")
         }
         register("client")
         register("server") {
@@ -123,5 +124,11 @@ tasks {
         inputs.property("version", sc.properties["mod.version"])
         from(jar.flatMap { it.archiveFile }, named<Jar>("sourcesJar").flatMap { it.archiveFile })
         into(rootProject.layout.buildDirectory.file("libs/${sc.properties["mod.version"]}"))
+    }
+
+    jar {
+        manifest {
+            attributes("MixinConfigs" to "${sc.properties["mod.id"]}.mixins.json")
+        }
     }
 }

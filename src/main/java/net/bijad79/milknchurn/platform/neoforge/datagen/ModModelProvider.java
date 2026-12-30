@@ -41,6 +41,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(BLUEBERRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(STRAWBERRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(BANANA.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(SALT.get(), ModelTemplates.FLAT_ITEM);
 
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.WOODEN_MILK_MIXER.get(),
                 plainVariant(ModelLocationUtils.getModelLocation(ModBlocks.WOODEN_MILK_MIXER.get()))).with(ROTATION_HORIZONTAL_FACING));

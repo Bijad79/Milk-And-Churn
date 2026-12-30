@@ -17,6 +17,7 @@ public class ModIds {
     public static final ResourceKey<Item> BLUEBERRY = createItem("blueberry");
     public static final ResourceKey<Item> STRAWBERRY = createItem("strawberry");
     public static final ResourceKey<Item> BANANA = createItem("banana");
+    public static final ResourceKey<Item> SALT = createItem("salt");
 
     public static final BlockItem WOODEN_MILK_MIXER = createBlockItem("wooden_milk_mixer");
     

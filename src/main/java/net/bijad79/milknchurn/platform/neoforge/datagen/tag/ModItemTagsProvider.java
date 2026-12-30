@@ -32,6 +32,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.BLUEBERRIES).add(ModIds.BLUEBERRY);
         tag(ModTags.Items.STRAWBERRIES).add(ModIds.STRAWBERRY);
         tag(ModTags.Items.BANANAS).add(ModIds.BANANA);
+        
+        tag(ModTags.Items.SALTS).add(ModIds.SALT);
 
         tag(Tags.Items.DRINKS_MILK)
                 .addTag(ModTags.Items.MILK_BOTTLES)

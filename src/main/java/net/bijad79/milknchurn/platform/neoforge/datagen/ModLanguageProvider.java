@@ -27,6 +27,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(BLUEBERRY, "Blueberry");
         addItem(STRAWBERRY, "Strawberry");
         addItem(BANANA, "Banana");
+        addItem(SALT, "Salt");
 
         addBlock(WOODEN_MILK_MIXER, "Wooden Milk Mixer");
         addBlock(BLUEBERRY_BUSH, "Blueberry Bush");

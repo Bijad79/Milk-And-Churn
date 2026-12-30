@@ -25,6 +25,8 @@ public class ModItems {
     public static final Supplier<Item> BLUEBERRY = registerBlockFood(ModIds.BLUEBERRY, ModBlocks.BLUEBERRY_BUSH, 2, 0.1F);
     public static final Supplier<Item> STRAWBERRY = registerBlockFood(ModIds.STRAWBERRY, ModBlocks.STRAWBERRY_PLANT, 2, 0.15F);
     public static final Supplier<Item> BANANA = registerBlockFood(ModIds.BANANA, ModBlocks.BANANA_BUNCH, 3, 0.25F);
+    
+    public static final Supplier<Item> SALT = Services.REGISTRY.registerItem(ModIds.SALT.identifier().getPath(), Item::new, () -> new Item.Properties().setId(ModIds.SALT));
 
     private static Supplier<Item> registerDrink(ResourceKey<Item> id, int nutrition, float saturation) {
         return Services.REGISTRY.registerItem(id.identifier().getPath(), Item::new, () -> new Item.Properties()
