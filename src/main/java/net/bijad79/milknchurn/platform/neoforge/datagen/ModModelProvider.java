@@ -1,6 +1,8 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
 //? if neoforge && 26.4 {
+import net.bijad79.milknchurn.Constants;
+import net.bijad79.milknchurn.block.WoodenChurnBlock;
 import net.bijad79.milknchurn.block.plant.BananaBunchBlock;
 import net.bijad79.milknchurn.block.plant.BerryBushBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -8,10 +10,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
@@ -49,6 +48,14 @@ public class ModModelProvider extends ModelProvider {
 
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(WOODEN_MILK_MIXER.get(),
                 plainVariant(ModelLocationUtils.getModelLocation(WOODEN_MILK_MIXER.get()))).with(ROTATION_HORIZONTAL_FACING));
+        
+        itemModels.itemModelOutput.accept(WOODEN_CHURN.get().asItem(), ItemModelUtils.plainModel(Constants.id("block/wooden_churn_down")));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(WOODEN_CHURN.get())
+                        .with(BlockModelGenerators.createBooleanModelDispatch(
+                                WoodenChurnBlock.PLUNGER_UP,
+                                BlockModelGenerators.plainVariant(Constants.id("block/wooden_churn")),
+                                BlockModelGenerators.plainVariant(Constants.id("block/wooden_churn_down"))))
+                        .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         
         registerBerryBush(blockModels, BLUEBERRY_BUSH.get(), ModelTemplates.CROSS, TextureMapping::cross);
         registerBerryBush(blockModels, STRAWBERRY_PLANT.get(), ModelTemplates.CROSS, TextureMapping::cross);

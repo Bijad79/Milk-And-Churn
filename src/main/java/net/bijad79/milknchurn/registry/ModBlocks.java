@@ -1,5 +1,6 @@
 package net.bijad79.milknchurn.registry;
 
+import net.bijad79.milknchurn.block.WoodenChurnBlock;
 import net.bijad79.milknchurn.block.WoodenMilkMixerBlock;
 import net.bijad79.milknchurn.block.plant.BananaBunchBlock;
 import net.bijad79.milknchurn.block.plant.BerryBushBlock;
@@ -19,6 +20,8 @@ import java.util.function.Supplier;
 public class ModBlocks {
     public static final Supplier<Block> WOODEN_MILK_MIXER = registerBlock(ModIds.WOODEN_MILK_MIXER, WoodenMilkMixerBlock::new, () -> BlockBehaviour.Properties.of()
             .strength(2.5F).sound(BlockSoundSets.WOOD).ignitedByLava().noOcclusion());
+    
+    public static final Supplier<Block> WOODEN_CHURN = registerBlock(ModIds.WOODEN_CHURN, WoodenChurnBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(ModBlocks.WOODEN_MILK_MIXER.get()));
     
     public static final Supplier<Block> BLUEBERRY_BUSH = registerBlockOnly(ModIds.BLUEBERRY_BUSH, properties -> new BerryBushBlock(properties, () -> ModItems.BLUEBERRY.get(), BerryBushBlock.BLUEBERRY_SHAPES),
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));

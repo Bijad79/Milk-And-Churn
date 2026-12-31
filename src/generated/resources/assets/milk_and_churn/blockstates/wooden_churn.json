@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,plunger_up=false": {
+      "model": "milk_and_churn:block/wooden_churn_down",
+      "y": 90
+    },
+    "facing=east,plunger_up=true": {
+      "model": "milk_and_churn:block/wooden_churn",
+      "y": 90
+    },
+    "facing=north,plunger_up=false": {
+      "model": "milk_and_churn:block/wooden_churn_down"
+    },
+    "facing=north,plunger_up=true": {
+      "model": "milk_and_churn:block/wooden_churn"
+    },
+    "facing=south,plunger_up=false": {
+      "model": "milk_and_churn:block/wooden_churn_down",
+      "y": 180
+    },
+    "facing=south,plunger_up=true": {
+      "model": "milk_and_churn:block/wooden_churn",
+      "y": 180
+    },
+    "facing=west,plunger_up=false": {
+      "model": "milk_and_churn:block/wooden_churn_down",
+      "y": 270
+    },
+    "facing=west,plunger_up=true": {
+      "model": "milk_and_churn:block/wooden_churn",
+      "y": 270
+    }
+  }
+}

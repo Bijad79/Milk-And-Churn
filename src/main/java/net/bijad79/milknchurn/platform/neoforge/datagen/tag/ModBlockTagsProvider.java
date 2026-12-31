@@ -28,7 +28,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(BlockItemIds.MAGMA_BLOCK.block())
                 .addTag(BlockTags.CAMPFIRES);
         
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModIds.WOODEN_MILK_MIXER.block());
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModIds.WOODEN_MILK_MIXER.block())
+                .add(ModIds.WOODEN_CHURN.block());
         
         tag(BlockTags.BEE_GROWABLES)
                 .add(ModIds.BLUEBERRY_BUSH)

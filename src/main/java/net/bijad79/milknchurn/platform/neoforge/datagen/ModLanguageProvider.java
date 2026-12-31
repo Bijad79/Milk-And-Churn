@@ -34,6 +34,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(SWEET_CREAM, "Sweet Cream");
 
         addBlock(WOODEN_MILK_MIXER, "Wooden Milk Mixer");
+        addBlock(WOODEN_CHURN, "Wooden Churn");
         addBlock(BLUEBERRY_BUSH, "Blueberry Bush");
         addBlock(STRAWBERRY_PLANT, "Strawberry Plant");
         addBlock(BANANA_BUNCH, "Banana Bunch");

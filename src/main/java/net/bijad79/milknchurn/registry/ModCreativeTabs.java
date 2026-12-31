@@ -32,6 +32,7 @@ public class ModCreativeTabs {
                 output.accept(SALTED_FARMHOUSE_BUTTER.get());
                 output.accept(SWEET_CREAM.get());
                 output.accept(ModBlocks.WOODEN_MILK_MIXER.get());
+                output.accept(ModBlocks.WOODEN_CHURN.get());
             }));
 
     public static void init(){}

@@ -32,6 +32,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(WOODEN_MILK_MIXER.get());
+        dropSelf(WOODEN_CHURN.get());
         
         createBerryBushDrop(BLUEBERRY_BUSH.get(), BLUEBERRY.get());
         createBerryBushDrop(STRAWBERRY_PLANT.get(), STRAWBERRY.get());
