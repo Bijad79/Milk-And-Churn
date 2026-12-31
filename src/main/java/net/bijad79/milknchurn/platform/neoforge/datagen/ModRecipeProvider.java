@@ -3,6 +3,7 @@ package net.bijad79.milknchurn.platform.neoforge.datagen;
 //? if neoforge && 26.4 {
 import net.bijad79.milknchurn.recipe.builder.MilkMixingRecipeBuilder;
 import net.bijad79.milknchurn.registry.ModBlocks;
+import net.bijad79.milknchurn.registry.keys.ModTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -40,17 +41,24 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS)
                 .define('S', Items.STICK)
                 .define('I', Items.IRON_INGOT)
-                .unlockedBy("has_planks", this.has(ItemTags.PLANKS))
-                .unlockedBy("has_sticks", this.has(Items.STICK))
-                .unlockedBy("has_iron_ingot", this.has(Items.IRON_INGOT))
-                .save(this.output);
+                .unlockedBy("has_planks", has(ItemTags.PLANKS))
+                .unlockedBy("has_sticks", has(Items.STICK))
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(output);
+        
+        shapeless(RecipeCategory.FOOD, SALTED_FARMHOUSE_BUTTER.get())
+                .requires(UNSALTED_BUTTER.get())
+                .requires(ModTags.Items.SALTS)
+                .unlockedBy("has_unsalted_butter", has(UNSALTED_BUTTER.get()))
+                .unlockedBy("has_salt", has(ModTags.Items.SALTS))
+                .save(output);
     }
     
     private void milkMixing(Ingredient milk, ItemLike flavor, ItemLike result, int liquidColor, String unlockName, ItemLike unlockItem) {
         MilkMixingRecipeBuilder.milkMixingRecipe(RecipeCategory.FOOD, milk, Ingredient.of(flavor), result)
                 .liquidColor(liquidColor)
-                .unlockedBy(unlockName, this.has(unlockItem))
-                .save(this.output);
+                .unlockedBy(unlockName, has(unlockItem))
+                .save(output);
     }
 }
 //?}

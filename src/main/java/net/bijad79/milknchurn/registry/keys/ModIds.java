@@ -18,6 +18,11 @@ public class ModIds {
     public static final ResourceKey<Item> STRAWBERRY = createItem("strawberry");
     public static final ResourceKey<Item> BANANA = createItem("banana");
     public static final ResourceKey<Item> SALT = createItem("salt");
+    public static final ResourceKey<Item> SKIM_MILK = createItem("skim_milk");
+    public static final ResourceKey<Item> BUTTERMILK = createItem("buttermilk");
+    public static final ResourceKey<Item> SWEET_CREAM = createItem("sweet_cream");
+    public static final ResourceKey<Item> UNSALTED_BUTTER = createItem("unsalted_butter");
+    public static final ResourceKey<Item> SALTED_FARMHOUSE_BUTTER = createItem("salted_farmhouse_butter");
 
     public static final BlockItem WOODEN_MILK_MIXER = createBlockItem("wooden_milk_mixer");
     

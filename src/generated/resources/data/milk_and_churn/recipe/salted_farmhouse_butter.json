@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "milk_and_churn:unsalted_butter",
+    "#c:salts"
+  ],
+  "result": {
+    "id": "milk_and_churn:salted_farmhouse_butter"
+  }
+}

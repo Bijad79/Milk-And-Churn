@@ -3,7 +3,6 @@ package net.bijad79.milknchurn.platform.neoforge.datagen;
 //? if neoforge && 26.4 {
 import net.bijad79.milknchurn.block.plant.BananaBunchBlock;
 import net.bijad79.milknchurn.block.plant.BerryBushBlock;
-import net.bijad79.milknchurn.registry.ModBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -34,6 +33,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(BOTTLED_WHOLE_MILK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(RICH_HIGHLAND_MILK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(FRESH_GOAT_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(SKIM_MILK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(BUTTERMILK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(CHOCOLATE_MILK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(BLUEBERRY_MILK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(STRAWBERRY_MILK.get(), ModelTemplates.FLAT_ITEM);
@@ -42,9 +43,12 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(STRAWBERRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(BANANA.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(SALT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(UNSALTED_BUTTER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(SALTED_FARMHOUSE_BUTTER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(SWEET_CREAM.get(), ModelTemplates.FLAT_ITEM);
 
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.WOODEN_MILK_MIXER.get(),
-                plainVariant(ModelLocationUtils.getModelLocation(ModBlocks.WOODEN_MILK_MIXER.get()))).with(ROTATION_HORIZONTAL_FACING));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(WOODEN_MILK_MIXER.get(),
+                plainVariant(ModelLocationUtils.getModelLocation(WOODEN_MILK_MIXER.get()))).with(ROTATION_HORIZONTAL_FACING));
         
         registerBerryBush(blockModels, BLUEBERRY_BUSH.get(), ModelTemplates.CROSS, TextureMapping::cross);
         registerBerryBush(blockModels, STRAWBERRY_PLANT.get(), ModelTemplates.CROSS, TextureMapping::cross);

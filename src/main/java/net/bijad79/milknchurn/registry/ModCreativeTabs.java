@@ -18,6 +18,8 @@ public class ModCreativeTabs {
                 output.accept(BOTTLED_WHOLE_MILK.get());
                 output.accept(RICH_HIGHLAND_MILK.get());
                 output.accept(FRESH_GOAT_MILK.get());
+                output.accept(SKIM_MILK.get());
+                output.accept(BUTTERMILK.get());
                 output.accept(CHOCOLATE_MILK.get());
                 output.accept(BLUEBERRY_MILK.get());
                 output.accept(STRAWBERRY_MILK.get());
@@ -26,6 +28,9 @@ public class ModCreativeTabs {
                 output.accept(STRAWBERRY.get());
                 output.accept(BANANA.get());
                 output.accept(SALT.get());
+                output.accept(UNSALTED_BUTTER.get());
+                output.accept(SALTED_FARMHOUSE_BUTTER.get());
+                output.accept(SWEET_CREAM.get());
                 output.accept(ModBlocks.WOODEN_MILK_MIXER.get());
             }));
 

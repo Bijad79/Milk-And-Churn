@@ -16,6 +16,7 @@ public class ModTags {
         public static final TagKey<Item> STRAWBERRIES = commonItemTag("fruits/strawberry");
         public static final TagKey<Item> BANANAS = commonItemTag("fruits/banana");
         public static final TagKey<Item> SALTS = commonItemTag("salts");
+        public static final TagKey<Item> BUTTERS = commonItemTag("butters");
 
         private static TagKey<Item> modItemTag(String path) {
             return TagKey.create(Registries.ITEM, Constants.id(path));
