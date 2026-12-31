@@ -36,12 +36,10 @@ public class WaterCauldronEvaporationMixin {
         
         BlockState belowState = level.getBlockState(pos.below());
         if (belowState.is(ModTags.Blocks.CAULDRON_HEAT_SOURCES) && (!belowState.is(BlockTags.CAMPFIRES) || CampfireBlock.isLitCampfire(belowState))) {
-            if (random.nextFloat() < 0.25f) {
-                LayeredCauldronBlock.lowerFillLevel(state, level, pos);
-                Block.popResource(level, pos.above(), new ItemStack(ModItems.SALT.get()));
-                level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.35F, 1.4F + random.nextFloat() * 0.3F);
-                level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 4, 0.15, 0.05, 0.15, 0.02);
-            }
+            LayeredCauldronBlock.lowerFillLevel(state, level, pos);
+            Block.popResource(level, pos.above(), new ItemStack(ModItems.SALT.get()));
+            level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.35F, 1.4F + random.nextFloat() * 0.3F);
+            level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 4, 0.15, 0.05, 0.15, 0.02);
         }
     }
 }
