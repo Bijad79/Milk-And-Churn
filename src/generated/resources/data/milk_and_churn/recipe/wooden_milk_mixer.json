@@ -6,7 +6,7 @@
     "S": "minecraft:stick"
   },
   "pattern": [
-    "S S",
+    "SSS",
     "PIP",
     "PPP"
   ],

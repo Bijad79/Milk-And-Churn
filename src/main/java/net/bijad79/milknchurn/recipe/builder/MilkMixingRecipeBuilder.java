@@ -30,11 +30,11 @@ public class MilkMixingRecipeBuilder implements RecipeBuilder {
         this.result = result;
     }
     
-    public static MilkMixingRecipeBuilder milkMixingRecipe(RecipeCategory category, Ingredient milk, Ingredient flavor, ItemLike result, int count) {
+    public static MilkMixingRecipeBuilder milkMixing(RecipeCategory category, Ingredient milk, Ingredient flavor, ItemLike result, int count) {
         return new MilkMixingRecipeBuilder(category, milk, flavor, new ItemStackTemplate(result.asItem(), count));
     }
     
-    public static MilkMixingRecipeBuilder milkMixingRecipe(RecipeCategory category, Ingredient milk, Ingredient flavor, ItemLike result) {
+    public static MilkMixingRecipeBuilder milkMixing(RecipeCategory category, Ingredient milk, Ingredient flavor, ItemLike result) {
         return new MilkMixingRecipeBuilder(category, milk, flavor, new ItemStackTemplate(result.asItem()));
     }
     

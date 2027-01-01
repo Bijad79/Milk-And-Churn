@@ -1,6 +1,16 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "has_milk_bottles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#milk_and_churn:milk_bottles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_strawberry": {
       "conditions": {
         "items": [
@@ -21,6 +31,7 @@
   "requirements": [
     [
       "has_the_recipe",
+      "has_milk_bottles",
       "has_strawberry"
     ]
   ],

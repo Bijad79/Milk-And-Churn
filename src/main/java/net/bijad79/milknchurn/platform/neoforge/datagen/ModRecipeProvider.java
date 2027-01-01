@@ -23,27 +23,35 @@ public class ModRecipeProvider extends RecipeProvider {
     
     @Override
     protected void buildRecipes() {
-        Ingredient wholeMilk = Ingredient.of(BOTTLED_WHOLE_MILK.get());
-        
-        milkMixing(wholeMilk, Items.COCOA_BEANS, CHOCOLATE_MILK.get(), 0xFF7A4928,
-                "has_bottled_whole_milk", BOTTLED_WHOLE_MILK.get());
-        milkMixing(wholeMilk, BLUEBERRY.get(), BLUEBERRY_MILK.get(), 0xFF7B8CE8,
-                "has_blueberry", BLUEBERRY.get());
-        milkMixing(wholeMilk, STRAWBERRY.get(), STRAWBERRY_MILK.get(), 0xFFF59AB0,
-                "has_strawberry", STRAWBERRY.get());
-        milkMixing(wholeMilk, BANANA.get(), BANANA_MILK.get(), 0xFFF7E479,
-                "has_banana", BANANA.get());
+        milkMixing(Items.COCOA_BEANS, CHOCOLATE_MILK.get(), 0xFF7A4928);
+        milkMixing(BLUEBERRY.get(), BLUEBERRY_MILK.get(), 0xFF7B8CE8);
+        milkMixing(STRAWBERRY.get(), STRAWBERRY_MILK.get(), 0xFFF59AB0);
+        milkMixing(BANANA.get(), BANANA_MILK.get(), 0xFFF7E479);
         
         shaped(RecipeCategory.MISC, ModBlocks.WOODEN_MILK_MIXER.get())
-                .pattern("S S")
+                .pattern("SSS")
                 .pattern("PIP")
                 .pattern("PPP")
-                .define('P', ItemTags.PLANKS)
                 .define('S', Items.STICK)
                 .define('I', Items.IRON_INGOT)
-                .unlockedBy("has_planks", has(ItemTags.PLANKS))
-                .unlockedBy("has_sticks", has(Items.STICK))
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_stick", has(Items.STICK))
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .unlockedBy("has_planks", has(ItemTags.PLANKS))
+                .save(output);
+        
+        shaped(RecipeCategory.MISC, ModBlocks.WOODEN_CHURN.get())
+                .pattern("LSL")
+                .pattern("PIP")
+                .pattern("PPP")
+                .define('S', Items.STICK)
+                .define('L', ItemTags.WOODEN_SLABS)
+                .define('I', Items.IRON_INGOT)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_stick", has(Items.STICK))
+                .unlockedBy("has_wooden_slab", has(ItemTags.WOODEN_SLABS))
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .unlockedBy("has_planks", has(ItemTags.PLANKS))
                 .save(output);
         
         shapeless(RecipeCategory.FOOD, SALTED_FARMHOUSE_BUTTER.get())
@@ -54,10 +62,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
     
-    private void milkMixing(Ingredient milk, ItemLike flavor, ItemLike result, int liquidColor, String unlockName, ItemLike unlockItem) {
-        MilkMixingRecipeBuilder.milkMixingRecipe(RecipeCategory.FOOD, milk, Ingredient.of(flavor), result)
+    private void milkMixing(ItemLike flavor, ItemLike result, int liquidColor) {
+        Ingredient milk = tag(ModTags.Items.MILK_BOTTLES);
+        MilkMixingRecipeBuilder.milkMixing(RecipeCategory.FOOD, milk, Ingredient.of(flavor), result)
                 .liquidColor(liquidColor)
-                .unlockedBy(unlockName, has(unlockItem))
+                .unlockedBy("has_milk_bottles", has(ModTags.Items.MILK_BOTTLES))
+                .unlockedBy(getHasName(flavor), has(flavor))
                 .save(output);
     }
 }

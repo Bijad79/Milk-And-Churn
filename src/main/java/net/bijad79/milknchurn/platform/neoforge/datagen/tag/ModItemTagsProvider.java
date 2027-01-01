@@ -21,7 +21,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.MILK_BOTTLES)
                 .add(ModIds.BOTTLED_WHOLE_MILK)
                 .add(ModIds.RICH_HIGHLAND_MILK)
-                .add(ModIds.FRESH_GOAT_MILK);
+                .add(ModIds.FRESH_GOAT_MILK)
+                .add(ModIds.SKIM_MILK);
 
         tag(ModTags.Items.FLAVORED_MILKS)
                 .add(ModIds.CHOCOLATE_MILK)
