@@ -1,0 +1,9 @@
+{
+  "type": "milk_and_churn:cream_separating",
+  "empty_bottle_count": 1,
+  "milk": "milk_and_churn:rich_highland_milk",
+  "output": {
+    "count": 2,
+    "id": "milk_and_churn:sweet_cream"
+  }
+}

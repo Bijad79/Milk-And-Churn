@@ -1,14 +1,14 @@
-package net.bijad79.milknchurn.recipe;
+package net.bijad79.milknchurn.recipe.input;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
 
-public record MilkMixingRecipeInput(ItemStack milk, ItemStack flavor) implements RecipeInput {
+public record CreamSeparatingRecipeInput(ItemStack milk, ItemStack bottles) implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return switch (index) {
             case 0 -> milk;
-            case 1 -> flavor;
+            case 1 -> bottles;
             default -> throw new IllegalArgumentException("Recipe does not contain slot " + index);
         };
     }

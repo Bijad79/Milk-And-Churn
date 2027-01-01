@@ -1,6 +1,7 @@
 package net.bijad79.milknchurn.platform.neoforge.datagen;
 
 //? if neoforge && 26.4 {
+import net.bijad79.milknchurn.recipe.builder.CreamSeparatingRecipeBuilder;
 import net.bijad79.milknchurn.recipe.builder.MilkMixingRecipeBuilder;
 import net.bijad79.milknchurn.registry.ModBlocks;
 import net.bijad79.milknchurn.registry.keys.ModTags;
@@ -60,6 +61,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_unsalted_butter", has(UNSALTED_BUTTER.get()))
                 .unlockedBy("has_salt", has(ModTags.Items.SALTS))
                 .save(output);
+        
+        CreamSeparatingRecipeBuilder.creamSeparating(RecipeCategory.FOOD, Ingredient.of(BOTTLED_WHOLE_MILK.get()), 2, SWEET_CREAM.get(), 1)
+                .secondaryOutput(SKIM_MILK.get(), 1)
+                .unlockedBy("has_bottled_whole_milk", has(BOTTLED_WHOLE_MILK.get()))
+                .save(output, "milk_and_churn:sweet_cream_from_whole_milk");
+
+        CreamSeparatingRecipeBuilder.creamSeparating(RecipeCategory.FOOD, Ingredient.of(RICH_HIGHLAND_MILK.get()), 1, SWEET_CREAM.get(), 2)
+                .emptyBottles(1)
+                .unlockedBy("has_rich_highland_milk", has(RICH_HIGHLAND_MILK.get()))
+                .save(output, "milk_and_churn:sweet_cream_from_rich_highland_milk");
     }
     
     private void milkMixing(ItemLike flavor, ItemLike result, int liquidColor) {

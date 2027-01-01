@@ -3,6 +3,7 @@ package net.bijad79.milknchurn.recipe;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.bijad79.milknchurn.block.entity.WoodenMilkMixerBlockEntity;
+import net.bijad79.milknchurn.recipe.input.MilkMixingRecipeInput;
 import net.bijad79.milknchurn.registry.ModRecipes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;

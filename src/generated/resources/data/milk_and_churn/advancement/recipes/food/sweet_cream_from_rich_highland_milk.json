@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rich_highland_milk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "milk_and_churn:rich_highland_milk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "milk_and_churn:sweet_cream_from_rich_highland_milk"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rich_highland_milk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "milk_and_churn:sweet_cream_from_rich_highland_milk"
+    ]
+  }
+}

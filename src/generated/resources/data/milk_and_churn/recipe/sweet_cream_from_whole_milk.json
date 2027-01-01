@@ -1,0 +1,11 @@
+{
+  "type": "milk_and_churn:cream_separating",
+  "milk": "milk_and_churn:bottled_whole_milk",
+  "milk_count": 2,
+  "output": {
+    "id": "milk_and_churn:sweet_cream"
+  },
+  "secondary_output": {
+    "id": "milk_and_churn:skim_milk"
+  }
+}

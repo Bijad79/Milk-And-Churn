@@ -2,7 +2,7 @@ package net.bijad79.milknchurn.block.entity;
 
 import net.bijad79.milknchurn.platform.services.Services;
 import net.bijad79.milknchurn.recipe.MilkMixingRecipe;
-import net.bijad79.milknchurn.recipe.MilkMixingRecipeInput;
+import net.bijad79.milknchurn.recipe.input.MilkMixingRecipeInput;
 import net.bijad79.milknchurn.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 //? if <= 26.3
